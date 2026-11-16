@@ -48,6 +48,19 @@
   }
 }
 
+@utility link-external {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 200ms ease-out;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration-color: currentColor;
+  }
+}
+
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);

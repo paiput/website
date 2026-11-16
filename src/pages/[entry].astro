@@ -20,7 +20,7 @@ const { Content } = await render(project)
   <article class="project-entry">
     <div class="pt-[5px]">
       <a href="/projects" class="project-entry__link">
-        <span aria-hidden="true">←</span> Projects
+        <span aria-hidden="true" class="project-entry__arrow project-entry__arrow--start">←</span>Projects
       </a>
     </div>
 
@@ -47,9 +47,9 @@ const { Content } = await render(project)
                   href={project.data.repository}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="project-entry__link"
+                  class="project-entry__link link-external"
                 >
-                  Repository <span aria-hidden="true">↗</span>
+                  Repository<span aria-hidden="true" class="project-entry__arrow project-entry__arrow--end">↗</span>
                 </a>
               </li>
             )}
@@ -59,9 +59,9 @@ const { Content } = await render(project)
                   href={project.data.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="project-entry__link"
+                  class="project-entry__link link-external"
                 >
-                  Website <span aria-hidden="true">↗</span>
+                  Website<span aria-hidden="true" class="project-entry__arrow project-entry__arrow--end">↗</span>
                 </a>
               </li>
             )}
@@ -87,20 +87,23 @@ const { Content } = await render(project)
   }
 
   .project-entry__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
     color: var(--color-foreground);
     font-size: var(--text-label-sm);
     font-weight: 600;
     line-height: var(--text-label-sm--line-height);
     letter-spacing: var(--text-label-sm--letter-spacing);
-    transition: gap 300ms ease-out;
   }
 
-  .project-entry__link:hover,
-  .project-entry__link:focus-visible {
-    gap: 8px;
+  .project-entry__arrow {
+    display: inline-block;
+  }
+
+  .project-entry__arrow--end {
+    margin-left: 5px;
+  }
+
+  .project-entry__arrow--start {
+    margin-right: 5px;
   }
 
   .project-entry__header {
