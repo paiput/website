@@ -1,0 +1,33 @@
+---
+import ButtonLink from './ButtonLink.astro'
+
+interface Props {
+  size?: 'base' | 'xs'
+  class?: string
+}
+
+const { size = 'base', class: className } = Astro.props
+
+const links = [
+  { label: 'GitHub', href: 'https://github.com/paiput/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/lucaspiputto/' },
+  { label: 'X', href: 'https://x.com/paiput_/' },
+]
+---
+
+<ul class:list={['flex', size === 'xs' ? 'gap-1.5' : 'gap-2', className]}>
+  {
+    links.map(({ label, href }) => (
+      <li>
+        <ButtonLink
+          href={href}
+          size={size}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {label}
+        </ButtonLink>
+      </li>
+    ))
+  }
+</ul>

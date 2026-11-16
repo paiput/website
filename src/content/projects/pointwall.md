@@ -4,6 +4,7 @@ description: 'PointWall is a map-based urban art platform where people can disco
 repository: 'https://github.com/PointWall/pointwall'
 url: 'https://pointwall.com.ar'
 year: 2023
+tag: 'Project'
 ---
 
 ## What is PointWall?

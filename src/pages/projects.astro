@@ -5,38 +5,33 @@ import Layout from '../layouts/Layout.astro'
 const projects = await getCollection('projects')
 ---
 
-<Layout>
-  <section class="max-w-prose mx-auto">
-    <h1 class="text-4xl mt-9 mb-6 font-geist font-semibold">Projects</h1>
+<Layout title="Projects - Lucas Piputto">
+  <section class="mx-auto flex max-w-prose flex-col gap-6 pt-9">
+    <h1 class="text-4xl font-semibold">Projects</h1>
     <ul>
       {
-        projects.map(({ data: project, body, id }, index) => (
-          <li class="py-8 border-t border-secondary-foreground/20 md:flex">
-            <span class="font-geist md:w-full max-w-24 text-xl md:text-4xl text-secondary-foreground">
-              0{index + 1}
-            </span>
-            <div class="w-full">
-              <div class="flex items-center justify-between gap-4">
-                <h3 class="text-2xl font-geist">
-                  {!!body ? (
-                    <a href={`/${id}`} class="group">
-                      {project.name}{' '}
-                      <span class="text-lg mb-1 ease-out transition-[padding] duration-300 group-hover:pl-1 text-secondary-foreground">
-                        →
-                      </span>
-                    </a>
-                  ) : (
-                    project.name
-                  )}
-                </h3>
-                <span class="text-sm pt-0.5 text-secondary-foreground font-geist-mono">
-                  {project.year}
-                </span>
-              </div>
-              <p class="text-sm text-secondary-foreground text-justify max-w-2xl mt-4">
-                {project.description}
-              </p>
+        projects.map(({ data: project, body, id }) => (
+          <li class="flex flex-col gap-4 border-t border-divider py-8">
+            <div class="flex items-center justify-between gap-4">
+              <h3 class="text-2xl">
+                {!!body ? (
+                  <a href={`/${id}`} class="group">
+                    {project.name}{' '}
+                    <span class="text-lg text-secondary-foreground transition-[padding] duration-300 ease-out group-hover:pl-1">
+                      →
+                    </span>
+                  </a>
+                ) : (
+                  project.name
+                )}
+              </h3>
+              <span class="text-sm text-secondary-foreground">
+                {project.year}
+              </span>
             </div>
+            <p class="text-sm text-secondary-foreground">
+              {project.description}
+            </p>
           </li>
         ))
       }

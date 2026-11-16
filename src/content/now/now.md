@@ -1,3 +1,16 @@
+---
+currently:
+  - label: 'Reading'
+    title: 'Sapiens'
+    detail: 'almost finishing it'
+  - label: 'Building'
+    title: 'A small project'
+    detail: 'with Jev'
+  - label: 'Studying'
+    title: 'Programming paradigms'
+    detail: 'trying to pass it'
+---
+
 Last updated: 2026-11-15
 
 <br>

@@ -1,5 +1,5 @@
 ---
-import { Font } from 'astro:assets'
+import Header from '../components/Header.astro'
 import '../styles/global.css'
 
 interface Props {
@@ -18,8 +18,6 @@ const {
 <!doctype html>
 <html lang="en">
   <head>
-    <Font cssVariable="--font-geist-mono" />
-    <Font cssVariable="--font-inter-tight" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -28,40 +26,8 @@ const {
     <title>{title}</title>
   </head>
   <body>
-    {
-      withHeader && (
-        <header class="bg-foreground text-background">
-          <nav>
-            <ul class="flex items-center justify-between px-6 md:justify-center gap-4 md:gap-32 flex-wrap">
-              <li>
-                <a
-                  href="/projects"
-                  class="font-geist-mono text-xs md:text-base"
-                >
-                  Projects
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/"
-                  class="block uppercase text-3xl leading-6 font-inter-tight font-bold -mb-0.5 select-none md:text-4xl md:leading-7"
-                >
-                  Lucas
-                  <br />
-                  Piputto
-                </a>
-              </li>
-              <li>
-                <a href="/now" class="font-geist-mono text-xs md:text-base">
-                  Now
-                </a>
-              </li>
-            </ul>
-          </nav>
-        </header>
-      )
-    }
-    <main class={padded ? 'max-w-7xl mx-auto py-8 px-6' : null}>
+    {withHeader && <Header />}
+    <main class={padded ? 'px-6 py-8' : null}>
       <slot />
     </main>
   </body>

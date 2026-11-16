@@ -1,0 +1,40 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Size = 'base' | 'sm' | 'xs' | 'responsive'
+
+interface Props extends HTMLAttributes<'a'> {
+  size?: Size
+  arrow?: boolean
+}
+
+const { size = 'base', arrow = false, class: className, ...attrs } = Astro.props
+
+const sizes: Record<Size, string> = {
+  base: 'gap-1.5 rounded-lg px-3.5 py-2 text-label',
+  sm: 'gap-[5px] rounded-lg px-3 py-1.5 text-label-sm font-semibold',
+  xs: 'gap-1 rounded-md px-2.5 py-1 text-label-xs font-semibold',
+  responsive:
+    'gap-[5px] rounded-lg px-3 py-1.5 text-label-sm font-semibold md:gap-1.5 md:px-3.5 md:py-2 md:text-label md:font-normal',
+}
+
+const arrowHover: Record<Size, string> = {
+  base: 'hover:gap-2.5',
+  sm: 'hover:gap-2',
+  xs: 'hover:gap-1.5',
+  responsive: 'hover:gap-2 md:hover:gap-2.5',
+}
+---
+
+<a
+  class:list={[
+    'inline-flex items-center bg-button text-foreground transition-[gap,background-color] duration-300 ease-out select-none hover:bg-button-hover active:bg-button-pressed',
+    sizes[size],
+    arrow && arrowHover[size],
+    className,
+  ]}
+  {...attrs}
+>
+  <slot />
+  {arrow && <span aria-hidden="true">→</span>}
+</a>

@@ -1,0 +1,88 @@
+---
+import { getCollection } from 'astro:content'
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/'
+
+const links = [
+  { label: 'Projects', href: '/projects' },
+  { label: 'About', href: '/about' },
+  { label: 'Now', href: '/now' },
+]
+
+const projectPaths = (await getCollection('projects')).map(({ id }) => `/${id}`)
+
+const isActive = (href: string) =>
+  pathname === href ||
+  (href === '/projects' && projectPaths.includes(pathname))
+---
+
+<header class="bg-background">
+  <nav
+    aria-label="Main"
+    class="hidden grid-cols-[1fr_auto_1fr] items-center gap-6 px-10 py-6 md:grid"
+  >
+    <a href="/" class="justify-self-start text-label">Lucas Piputto</a>
+    <ul class="flex items-center gap-7">
+      {
+        links.map(({ label, href }) => (
+          <li>
+            <a
+              href={href}
+              aria-current={isActive(href) ? 'page' : undefined}
+              class:list={[
+                'transition-colors duration-200 hover:text-foreground',
+                isActive(href)
+                  ? 'text-foreground'
+                  : 'text-secondary-foreground',
+              ]}
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <nav
+    aria-label="Main"
+    class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3 text-xs md:hidden"
+  >
+    <ul class="flex justify-end gap-2.5">
+      {
+        links.slice(0, 2).map(({ label, href }) => (
+          <li>
+            <a
+              href={href}
+              aria-current={isActive(href) ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a
+      href="/"
+      class="block text-3xl leading-[25px] font-bold uppercase select-none"
+    >
+      Lucas
+      <br />
+      Piputto
+    </a>
+    <ul class="flex gap-2.5">
+      {
+        links.slice(2).map(({ label, href }) => (
+          <li>
+            <a
+              href={href}
+              aria-current={isActive(href) ? 'page' : undefined}
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

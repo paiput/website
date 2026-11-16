@@ -18,7 +18,11 @@ const { Content } = await render(project)
 
 <Layout title={`${project.data.name} - Lucas Piputto`}>
   <article class="project-entry">
-    <a href="/projects" class="project-entry__back">← Projects</a>
+    <div class="pt-[5px]">
+      <a href="/projects" class="project-entry__link">
+        <span aria-hidden="true">←</span> Projects
+      </a>
+    </div>
 
     <header class="project-entry__header">
       {
@@ -26,7 +30,7 @@ const { Content } = await render(project)
           <span class="project-entry__year">{project.data.year}</span>
         )
       }
-      <h1 class="text-5xl font-geist font-semibold">{project.data.name}</h1>
+      <h1 class="text-5xl font-semibold">{project.data.name}</h1>
 
       {
         project.data.description && (
@@ -43,8 +47,9 @@ const { Content } = await render(project)
                   href={project.data.repository}
                   target="_blank"
                   rel="noopener noreferrer"
+                  class="project-entry__link"
                 >
-                  Repository ↗
+                  Repository <span aria-hidden="true">↗</span>
                 </a>
               </li>
             )}
@@ -54,8 +59,9 @@ const { Content } = await render(project)
                   href={project.data.url}
                   target="_blank"
                   rel="noopener noreferrer"
+                  class="project-entry__link"
                 >
-                  Website ↗
+                  Website <span aria-hidden="true">↗</span>
                 </a>
               </li>
             )}
@@ -72,21 +78,33 @@ const { Content } = await render(project)
 
 <style>
   .project-entry {
-    max-width: 65ch;
-    margin: 2.25rem auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: var(--container-prose);
+    margin-inline: auto;
+    padding-top: 2.25rem;
   }
 
-  .project-entry__back,
-  .project-entry__links a {
-    color: var(--color-link);
-    font-family: var(--font-geist-mono);
-    font-size: 0.75rem;
+  .project-entry__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--color-foreground);
+    font-size: var(--text-label-sm);
+    font-weight: 600;
+    line-height: var(--text-label-sm--line-height);
+    letter-spacing: var(--text-label-sm--letter-spacing);
+    transition: gap 300ms ease-out;
+  }
+
+  .project-entry__link:hover,
+  .project-entry__link:focus-visible {
+    gap: 8px;
   }
 
   .project-entry__header {
-    margin-top: 2rem;
-    border-bottom: 1px solid
-      color-mix(in srgb, var(--color-secondary-foreground) 20%, transparent);
+    border-bottom: 1px solid var(--color-divider);
     padding-bottom: 2rem;
   }
 
@@ -94,12 +112,11 @@ const { Content } = await render(project)
     display: block;
     margin-bottom: 0.75rem;
     color: var(--color-secondary-foreground);
-    font-family: var(--font-geist-mono);
     font-size: 0.875rem;
+    line-height: 1.5;
   }
 
   .project-entry__description {
-    max-width: 42rem;
     margin-top: 1.5rem;
     color: var(--color-secondary-foreground);
   }
@@ -107,26 +124,24 @@ const { Content } = await render(project)
   .project-entry__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.5rem;
     margin-top: 1.5rem;
-  }
-
-  .project-entry__links a:hover,
-  .project-entry__links a:focus-visible,
-  .project-entry__content :global(a:hover),
-  .project-entry__content :global(a:focus-visible) {
-    text-decoration: underline;
+    padding-top: 5px;
   }
 
   .project-entry__content {
-    padding-top: 2.5rem;
+    padding-top: 3rem;
   }
 
   .project-entry__content :global(h2) {
     margin-top: 2.5rem;
-    font-family: var(--font-geist);
     font-size: 1.5rem;
     font-weight: 600;
+    line-height: 2.25rem;
+  }
+
+  .project-entry__content :global(h2:first-child) {
+    margin-top: 0;
   }
 
   .project-entry__content :global(p),
@@ -144,11 +159,18 @@ const { Content } = await render(project)
   .project-entry__content :global(ul) {
     list-style: disc;
   }
+
   .project-entry__content :global(ol) {
     list-style: decimal;
   }
+
   .project-entry__content :global(a) {
     color: var(--color-link);
+  }
+
+  .project-entry__content :global(a:hover),
+  .project-entry__content :global(a:focus-visible) {
+    text-decoration: underline;
   }
 
   .project-entry__content :global(img) {

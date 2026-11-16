@@ -1,11 +1,12 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-nunito: 'Nunito Sans', sans-serif;
-  --font-inter-tight: 'Bree Serif', sans-serif;
-  --font-inter: 'Inter', sans-serif;
-  --font-geist: 'Geist', sans-serif;
-  --font-geist-mono: 'Geist Mono', monospace;
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono:
+    ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
 
   --color-background: #fff;
   --color-foreground: #000;
@@ -13,19 +14,54 @@
   --color-link: #999;
   --color-code-surface: #f5f5f5;
   --color-code-border: #e5e5e5;
+  --color-button: #f5f5f5;
+  --color-button-hover: #e5e5e5;
+  --color-button-pressed: #e5e5e5;
+  --color-divider: color-mix(
+    in srgb,
+    var(--color-secondary-foreground) 20%,
+    transparent
+  );
+
+  --text-label: 1rem;
+  --text-label--line-height: 1.25rem;
+  --text-label--letter-spacing: -0.01em;
+  --text-label-sm: 0.875rem;
+  --text-label-sm--line-height: 1.125rem;
+  --text-label-sm--letter-spacing: -0.01em;
+  --text-label-xs: 0.75rem;
+  --text-label-xs--line-height: 1rem;
+  --text-label-xs--letter-spacing: -0.01em;
+
+  --container-prose: 41rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #000;
+    --color-foreground: #fff;
+    --color-code-surface: #1c1c1c;
+    --color-code-border: #404040;
+    --color-button: #1c1c1c;
+    --color-button-hover: #404040;
+    --color-button-pressed: #404040;
+  }
 }
 
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
   color-scheme: light dark;
-  font-family: var(--font-inter);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 code {
   padding-inline: 0.25rem;
   color: var(--color-foreground);
+  font-family: var(--font-mono);
   font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
 code:not(:has(.line)) {
@@ -39,39 +75,3 @@ pre {
   background-color: var(--color-code-surface);
   padding: 0.5rem;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: #000;
-    --color-foreground: #fff;
-    --color-code-surface: #1c1c1c;
-    --color-code-border: #404040;
-  }
-}
-
-/* h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-inter-tight);
-} */
-
-/* h1 {
-  font-size: 2.25rem;
-}
-
-h2 {
-  font-size: 1.5rem;
-}
-
-h3 {
-  font-size: 1.125rem;
-} */
-/* 
-h4,
-h5,
-h6 {
-  font-size: 1rem;
-} */

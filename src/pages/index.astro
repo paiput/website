@@ -1,68 +1,113 @@
 ---
+import { getCollection } from 'astro:content'
 import Layout from '../layouts/Layout.astro'
+import SocialLinks from '../components/SocialLinks.astro'
+import { frontmatter as now } from '../content/now/now.md'
+
+interface CurrentlyItem {
+  label: string
+  title: string
+  detail?: string
+}
+
+const currently: CurrentlyItem[] = now.currently ?? []
+
+const projects = await getCollection('projects')
+
+const log = Object.entries(
+  Object.groupBy(projects, ({ data }) => data.year ?? 0),
+)
+  .map(([year, entries]) => ({
+    year: Number(year),
+    entries: entries ?? [],
+  }))
+  .sort((a, b) => b.year - a.year)
 ---
 
-<Layout withHeader={false} padded={false}>
-  <div class="h-screen flex items-center justify-center">
-    <div class="relative">
-      <div class="flex flex-col md:flex-row gap-8 md:gap-32">
-        <h1
-          class="text-6xl leading-11.5 md:text-9xl md:leading-24 font-inter-tight font-bold uppercase select-none"
-        >
-          Lucas<br />Piputto
-        </h1>
-        <div class="flex flex-col h-auto justify-between gap-8">
-          <p class="max-w-[22ch] text-sm/tight md:text-base/tight">
-            Building at Paisanos and studying Computer Science at University of
-            Buenos Aires
-          </p>
-          <nav>
-            <ul class="text-sm md:text-base">
-              <li>
-                <a href="/projects" class="font-geist-mono group"
-                  >Projects <span
-                    class="ease-out transition-[padding] duration-300 group-hover:pl-1 group-active:text-secondary-foreground"
-                    >→</span
-                  ></a
-                >
+<Layout>
+  <div class="mx-auto flex max-w-prose flex-col gap-18 pt-12 pb-22">
+    <section class="flex flex-col gap-5">
+      <h1 class="text-3xl/9 font-semibold md:text-4xl/10">Hi, I’m Lucas.</h1>
+      <p
+        class="text-3xl/9 font-semibold text-secondary-foreground md:text-4xl/10"
+      >
+        Building at Paisanos and studying Computer Science at University of
+        Buenos Aires.
+      </p>
+      <SocialLinks />
+    </section>
+
+    {
+      currently.length > 0 && (
+        <section class="flex flex-col gap-4">
+          <h2 class="text-sm text-secondary-foreground">Currently</h2>
+          <ul class="grid gap-3 sm:grid-cols-3">
+            {currently.map(({ label, title, detail }) => (
+              <li class="flex flex-col gap-1 rounded-2xl bg-code-surface px-5 py-4.5">
+                <span class="text-xs text-secondary-foreground">{label}</span>
+                <span class="text-label">{title}</span>
+                {detail && (
+                  <span class="text-sm text-secondary-foreground">
+                    {detail}
+                  </span>
+                )}
               </li>
-              <li>
-                <a href="/now" class="font-geist-mono group"
-                  >Now <span
-                    class="ease-out transition-[padding] duration-300 group-hover:pl-1 group-active:text-secondary-foreground"
-                    >→</span
-                  ></a
-                >
-              </li>
-            </ul>
-          </nav>
-        </div>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <section class="flex flex-col gap-4">
+      <div class="flex items-start justify-between">
+        <h2 class="text-sm text-secondary-foreground">Log</h2>
+        <a href="/projects" class="group text-sm">
+          All projects <span
+            class="transition-[padding] duration-300 ease-out group-hover:pl-1 group-active:text-secondary-foreground"
+            >→</span
+          >
+        </a>
       </div>
-      <div class="absolute -bottom-1/2 left-1/2 -translate-1/2">
-        <ul class="flex gap-8 text-xs md:text-base">
-          <li>
-            <a
-              href="https://github.com/paiput/"
-              target="_blank"
-              class="font-geist-mono text-link uppercase">GitHub</a
-            >
-          </li>
-          <li>
-            <a
-              href="https://www.linkedin.com/in/lucaspiputto/"
-              target="_blank"
-              class="font-geist-mono text-link uppercase">LinkedIn</a
-            >
-          </li>
-          <li>
-            <a
-              href="https://x.com/paiput_/"
-              target="_blank"
-              class="font-geist-mono text-link uppercase">X</a
-            >
-          </li>
-        </ul>
-      </div>
-    </div>
+
+      <ol>
+        {
+          log.map(({ year, entries }) => (
+            <li class="flex flex-col gap-3 border-t border-divider py-5 sm:flex-row sm:gap-6">
+              <span class="text-sm/[21px] text-secondary-foreground sm:w-20 sm:shrink-0">
+                {year || '—'}
+              </span>
+              <ul class="flex min-w-0 flex-1 flex-col gap-5">
+                {entries.map(({ id, body, data: project }) => (
+                  <li class="flex flex-col gap-1">
+                    <div class="flex items-center gap-2.5">
+                      {body ? (
+                        <a
+                          href={`/${id}`}
+                          class="text-label underline-offset-2 hover:underline"
+                        >
+                          {project.name}
+                        </a>
+                      ) : (
+                        <span class="text-label">{project.name}</span>
+                      )}
+                      {project.tag && (
+                        <span class="rounded-full bg-code-surface px-2 py-0.5 text-xs text-secondary-foreground">
+                          {project.tag}
+                        </span>
+                      )}
+                    </div>
+                    {project.description && (
+                      <p class="text-secondary-foreground">
+                        {project.description}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
   </div>
 </Layout>
