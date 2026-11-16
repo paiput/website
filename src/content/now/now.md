@@ -1,13 +1,13 @@
-Last updated: 2026-07-14
+Last updated: 2026-11-15
 
 <br>
 
-Decided to put more focus on deepening my knowledge in backend development and server infrastructure, so I'm working on a few personal projects to practice and play around with new technologies.
+Studying to pass a college course that I haven't been spending enough time on lately.
 
 <br>
 
-About to go on a Eurotrip with two friends, I'm really excited about it.
+Working on a small project with Jev to test these "System One model".
 
 <br>
 
-Still reading "Sapiens: A Brief History of Humankind", haven't touched it in a while to be honest.
+Still reading "Sapiens: A Brief History of Humankind", almost finishing it. Afterwards I might start with some system design book. Open to suggestions.
