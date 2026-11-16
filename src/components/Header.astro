@@ -44,35 +44,10 @@ const isActive = (href: string) =>
     </ul>
   </nav>
 
-  <nav
-    aria-label="Main"
-    class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3 text-xs md:hidden"
-  >
-    <ul class="flex justify-end gap-2.5">
+  <nav aria-label="Main" class="px-4 py-4 text-base md:hidden">
+    <ul class="flex justify-center gap-5">
       {
-        links.slice(0, 2).map(({ label, href }) => (
-          <li>
-            <a
-              href={href}
-              aria-current={isActive(href) ? 'page' : undefined}
-            >
-              {label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <a
-      href="/"
-      class="block text-3xl leading-[25px] font-bold uppercase select-none"
-    >
-      Lucas
-      <br />
-      Piputto
-    </a>
-    <ul class="flex gap-2.5">
-      {
-        links.slice(2).map(({ label, href }) => (
+        [{ label: 'Home', href: '/' }, ...links].map(({ label, href }) => (
           <li>
             <a
               href={href}
