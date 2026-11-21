@@ -8,7 +8,7 @@ import SocialLinks from '../components/SocialLinks.astro'
     <h1 class="text-4xl font-semibold">About</h1>
 
     <div class="flex flex-col gap-10 border-t border-divider pt-8">
-      <div class="flex flex-col gap-6">
+      <div class="about-content flex flex-col gap-6">
         <p>
           I’m a developer from Buenos Aires. Currently working at Paisanos and
           studying Computer Science at the University of Buenos Aires.
@@ -18,6 +18,7 @@ import SocialLinks from '../components/SocialLinks.astro'
           <a
             href="https://www.frontendmentor.io/profile/paiput"
             target="_blank"
+            rel="noopener noreferrer"
           >
             Frontend Mentor Challenges
           </a>{' '}
@@ -44,3 +45,19 @@ import SocialLinks from '../components/SocialLinks.astro'
     </div>
   </article>
 </Layout>
+
+<style>
+  .about-content a {
+    color: var(--color-link);
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color 200ms ease-out;
+  }
+
+  .about-content a:hover,
+  .about-content a:focus-visible {
+    text-decoration-color: currentColor;
+  }
+</style>
