@@ -2,15 +2,6 @@
 import { getCollection } from 'astro:content'
 import Layout from '../layouts/Layout.astro'
 import SocialLinks from '../components/SocialLinks.astro'
-import { frontmatter as now } from '../content/now/now.md'
-
-interface CurrentlyItem {
-  label: string
-  title: string
-  detail?: string
-}
-
-const currently: CurrentlyItem[] = now.currently ?? []
 
 const projects = await getCollection('projects')
 
@@ -36,27 +27,6 @@ const log = Object.entries(
       </p>
       <SocialLinks />
     </section>
-
-    {
-      currently.length > 0 && (
-        <section class="flex flex-col gap-4">
-          <h2 class="text-sm text-secondary-foreground">Currently</h2>
-          <ul class="grid gap-3 sm:grid-cols-3">
-            {currently.map(({ label, title, detail }) => (
-              <li class="flex flex-col gap-1 rounded-2xl bg-code-surface px-5 py-4.5">
-                <span class="text-xs text-secondary-foreground">{label}</span>
-                <span class="text-label">{title}</span>
-                {detail && (
-                  <span class="text-sm text-secondary-foreground">
-                    {detail}
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
 
     <section class="flex flex-col gap-4">
       <div class="flex items-start justify-between">
