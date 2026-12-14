@@ -1,0 +1,86 @@
+---
+const affiliations = [
+  {
+    id: 'paisanos',
+    name: 'Paisanos',
+    description: 'Working as a Product Engineer',
+  },
+  {
+    id: 'uba',
+    name: 'University of Buenos Aires (UBA)',
+    description: 'Studying Computer Science',
+  },
+]
+---
+
+<ul
+  aria-label="Work and education"
+  class="flex w-fit -space-x-1.5 [anchor-name:--affiliations]"
+  data-affiliations
+>
+  {
+    affiliations.map(({ id, name, description }) => (
+      <li class="relative has-[:popover-open]:z-10">
+        <button
+          type="button"
+          popovertarget={id}
+          aria-describedby={id}
+          class="block cursor-pointer rounded-full ring-2 ring-background focus-visible:outline-2 focus-visible:outline-offset-2 pointer-coarse:before:absolute pointer-coarse:before:-inset-y-1.5 pointer-coarse:before:inset-x-0"
+        >
+          <img
+            src={`/images/${id}.png`}
+            alt={name}
+            width="32"
+            height="32"
+            class="rounded-full"
+          />
+        </button>
+        <div
+          id={id}
+          role="tooltip"
+          popover="auto"
+          class="max-w-[min(14rem,100vw-6.5rem)] bg-transparent pl-2 text-label-xs text-balance text-foreground/75"
+        >
+          <div class="rounded-lg bg-button px-2.5 py-1.5">
+            <strong class="block font-semibold text-foreground" aria-hidden="true">
+              {name}
+            </strong>
+            {description}
+          </div>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  [popover] {
+    position-anchor: --affiliations;
+    position-area: right;
+    margin: auto;
+    border: 0;
+    overflow: visible;
+  }
+</style>
+
+<script>
+  const group = document.querySelector<HTMLElement>('[data-affiliations]')!
+
+  for (const button of group.querySelectorAll('button')) {
+    const tooltip = button.popoverTargetElement as HTMLElement
+
+    button.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') tooltip.showPopover()
+    })
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) tooltip.showPopover()
+    })
+    button.addEventListener('blur', () => tooltip.hidePopover())
+  }
+
+  group.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') {
+      group.querySelector<HTMLElement>(':popover-open')?.hidePopover()
+    }
+  })
+</script>
