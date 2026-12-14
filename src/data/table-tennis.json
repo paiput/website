@@ -1,0 +1,1439 @@
+{
+  "updatedAt": "2026-12-14T14:16:53.688Z",
+  "source": "https://www.tenisdemesaparatodos.com/jugadores_ficha.asp?codigo=30296",
+  "profile": {
+    "id": 30296,
+    "name": "Lucas Piputto",
+    "rating": 1021,
+    "division": "7ma",
+    "rankingPosition": 1806,
+    "lastRankingVariation": 80,
+    "club": "Ateneo Popular de Versailles",
+    "joinedAt": "2026-06-07",
+    "podiums": {
+      "first": 0,
+      "second": 0,
+      "third": 2,
+      "total": 2
+    }
+  },
+  "tournaments": [
+    {
+      "id": 10992,
+      "name": "17° Torneo Atlanta - Yinhe",
+      "date": "2026-12-13",
+      "ratingDelta": 0,
+      "matches": [
+        {
+          "division": "7ma División",
+          "round": "Grupo H",
+          "won": true,
+          "score": [
+            2,
+            1
+          ],
+          "sets": [
+            [
+              9,
+              11
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              12,
+              10
+            ]
+          ],
+          "rating": 1021,
+          "ratingDelta": 6,
+          "opponent": {
+            "id": 30026,
+            "name": "Carlos Mendez",
+            "club": "ATL",
+            "rating": 855
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "Grupo H",
+          "won": false,
+          "score": [
+            1,
+            2
+          ],
+          "sets": [
+            [
+              12,
+              10
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "rating": 1021,
+          "ratingDelta": -10,
+          "opponent": {
+            "id": 29805,
+            "name": "Vitaly Soloviev",
+            "club": "TAK",
+            "rating": 1006
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "16vos de final",
+          "won": true,
+          "score": [
+            2,
+            1
+          ],
+          "sets": [
+            [
+              11,
+              9
+            ],
+            [
+              3,
+              11
+            ],
+            [
+              11,
+              8
+            ]
+          ],
+          "rating": 1021,
+          "ratingDelta": 8,
+          "opponent": {
+            "id": 31164,
+            "name": "Valentina Carozzi",
+            "club": "CSB",
+            "rating": 957
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "8vos de final",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              5
+            ],
+            [
+              12,
+              10
+            ]
+          ],
+          "rating": 1021,
+          "ratingDelta": 8,
+          "opponent": {
+            "id": 30906,
+            "name": "Agustin Brollo",
+            "club": "ATL",
+            "rating": 947
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "4tos de final",
+          "won": false,
+          "score": [
+            1,
+            2
+          ],
+          "sets": [
+            [
+              8,
+              11
+            ],
+            [
+              11,
+              9
+            ],
+            [
+              10,
+              12
+            ]
+          ],
+          "rating": 1021,
+          "ratingDelta": -12,
+          "opponent": {
+            "id": 29169,
+            "name": "Fernando Leonel Siciliano",
+            "club": "APV",
+            "rating": 973
+          }
+        }
+      ]
+    },
+    {
+      "id": 11076,
+      "name": "65° Torneo Spin TDM - Donic",
+      "date": "2026-12-07",
+      "ratingDelta": 15,
+      "matches": [
+        {
+          "division": "8va División",
+          "round": "Grupo F",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              4
+            ],
+            [
+              11,
+              7
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": 10,
+          "opponent": {
+            "id": 31229,
+            "name": "Joaquin Tajes",
+            "club": null,
+            "rating": 920
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "Grupo F",
+          "won": false,
+          "score": [
+            1,
+            2
+          ],
+          "sets": [
+            [
+              6,
+              11
+            ],
+            [
+              11,
+              7
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": -10,
+          "opponent": {
+            "id": 27572,
+            "name": "Eduardo Alvarez",
+            "club": "NKA",
+            "rating": 939
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "8vos de final",
+          "won": false,
+          "score": [
+            1,
+            2
+          ],
+          "sets": [
+            [
+              7,
+              11
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              11,
+              13
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": -10,
+          "opponent": {
+            "id": 29890,
+            "name": "Adriel Logullo",
+            "club": "APV",
+            "rating": 960
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "Grupo F",
+          "won": true,
+          "score": [
+            2,
+            1
+          ],
+          "sets": [
+            [
+              9,
+              11
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              11,
+              5
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": 14,
+          "opponent": {
+            "id": 26028,
+            "name": "María Jimena Vian",
+            "club": "DSL",
+            "rating": 1034
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "Grupo F",
+          "won": false,
+          "score": [
+            1,
+            2
+          ],
+          "sets": [
+            [
+              11,
+              5
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": -8,
+          "opponent": {
+            "id": 29634,
+            "name": "Francisco Javier Stevenin",
+            "club": "LEG",
+            "rating": 1036
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "Grupo F",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              1
+            ],
+            [
+              11,
+              9
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": 10,
+          "opponent": {
+            "id": 28297,
+            "name": "Martin Lopez Bugna",
+            "club": "C4F",
+            "rating": 937
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "8vos de final",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              2
+            ],
+            [
+              11,
+              8
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": 16,
+          "opponent": {
+            "id": 23459,
+            "name": "Laura Elena Paez",
+            "club": "TTT",
+            "rating": 1056
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "4tos de final",
+          "won": false,
+          "score": [
+            0,
+            2
+          ],
+          "sets": [
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": -7,
+          "opponent": {
+            "id": 30366,
+            "name": "Marcelo Nakamura",
+            "club": "COA",
+            "rating": 1056
+          }
+        }
+      ]
+    },
+    {
+      "id": 10974,
+      "name": "27° Torneo King Pong",
+      "date": "2026-12-05",
+      "ratingDelta": 65,
+      "matches": [
+        {
+          "division": "8va División",
+          "round": "Grupo G",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              7
+            ],
+            [
+              11,
+              3
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": 10,
+          "opponent": {
+            "id": 31133,
+            "name": "Matias Joaquin Tuffo",
+            "club": null,
+            "rating": 920
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "Grupo G",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              9
+            ],
+            [
+              11,
+              2
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": 10,
+          "opponent": {
+            "id": 30955,
+            "name": "Franco Cabrera",
+            "club": null,
+            "rating": 936
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "Grupo G",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              8
+            ],
+            [
+              11,
+              7
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": 10,
+          "opponent": {
+            "id": 31203,
+            "name": "Maria Victoria Miquel",
+            "club": "KPT",
+            "rating": 920
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "8vos de final",
+          "won": true,
+          "score": [
+            2,
+            1
+          ],
+          "sets": [
+            [
+              5,
+              11
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              11,
+              8
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": 10,
+          "opponent": {
+            "id": 29804,
+            "name": "Nicolás Massano",
+            "club": "TML",
+            "rating": 920
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "4tos de final",
+          "won": false,
+          "score": [
+            1,
+            2
+          ],
+          "sets": [
+            [
+              6,
+              11
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": -10,
+          "opponent": {
+            "id": 30065,
+            "name": "Santiago Fraiman",
+            "club": "ATL",
+            "rating": 960
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "Grupo A",
+          "won": true,
+          "score": [
+            2,
+            1
+          ],
+          "sets": [
+            [
+              11,
+              9
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              11,
+              9
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": 10,
+          "opponent": {
+            "id": 29743,
+            "name": "Roberto Tamura",
+            "club": "COA",
+            "rating": 948
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "Grupo A",
+          "won": true,
+          "score": [
+            2,
+            1
+          ],
+          "sets": [
+            [
+              11,
+              7
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              11,
+              7
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": 16,
+          "opponent": {
+            "id": 29943,
+            "name": "Pablo Risso",
+            "club": "NIC",
+            "rating": 1069
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "8vos de final",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              9
+            ],
+            [
+              13,
+              11
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": 16,
+          "opponent": {
+            "id": 18592,
+            "name": "Daniela Luján Pascual",
+            "club": "LAC",
+            "rating": 1054
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "4tos de final",
+          "won": false,
+          "score": [
+            1,
+            2
+          ],
+          "sets": [
+            [
+              10,
+              12
+            ],
+            [
+              11,
+              9
+            ],
+            [
+              6,
+              11
+            ]
+          ],
+          "rating": 941,
+          "ratingDelta": -7,
+          "opponent": {
+            "id": 27409,
+            "name": "Walter Morua",
+            "club": "APV",
+            "rating": 1042
+          }
+        }
+      ]
+    },
+    {
+      "id": 10951,
+      "name": "2° Torneo Yinhe - Ateneo Popular de Versailles",
+      "date": "2026-11-22",
+      "ratingDelta": 34,
+      "matches": [
+        {
+          "division": "8va División",
+          "round": "Grupo I",
+          "won": true,
+          "score": [
+            2,
+            1
+          ],
+          "sets": [
+            [
+              11,
+              4
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              11,
+              5
+            ]
+          ],
+          "rating": 907,
+          "ratingDelta": 7,
+          "opponent": {
+            "id": 30100,
+            "name": "Micaela Cenni",
+            "club": "APV",
+            "rating": 770
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "Grupo I",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              7
+            ],
+            [
+              11,
+              9
+            ]
+          ],
+          "rating": 907,
+          "ratingDelta": 10,
+          "opponent": {
+            "id": 30644,
+            "name": "Ezequiel Bazán",
+            "club": "AJB",
+            "rating": 927
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "16vos de final",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              6
+            ],
+            [
+              11,
+              3
+            ]
+          ],
+          "rating": 907,
+          "ratingDelta": 10,
+          "opponent": {
+            "id": 31109,
+            "name": "Fabrizio Carril Caruso",
+            "club": "APV",
+            "rating": 920
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "8vos de final",
+          "won": false,
+          "score": [
+            0,
+            2
+          ],
+          "sets": [
+            [
+              6,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          "rating": 907,
+          "ratingDelta": -8,
+          "opponent": {
+            "id": 29585,
+            "name": "Julieta D'amico",
+            "club": "APV",
+            "rating": 959
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "Grupo C",
+          "won": false,
+          "score": [
+            1,
+            2
+          ],
+          "sets": [
+            [
+              4,
+              11
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          "rating": 907,
+          "ratingDelta": -8,
+          "opponent": {
+            "id": 8808,
+            "name": "Bruno Mauro Djemdjemian",
+            "club": "PEA",
+            "rating": 961
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "Grupo C",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              8
+            ],
+            [
+              11,
+              5
+            ]
+          ],
+          "rating": 907,
+          "ratingDelta": 16,
+          "opponent": {
+            "id": 29169,
+            "name": "Fernando Leonel Siciliano",
+            "club": "APV",
+            "rating": 1020
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "8vos de final",
+          "won": true,
+          "score": [
+            2,
+            1
+          ],
+          "sets": [
+            [
+              16,
+              14
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              11,
+              6
+            ]
+          ],
+          "rating": 907,
+          "ratingDelta": 14,
+          "opponent": {
+            "id": 28945,
+            "name": "Leonardo Buscetti",
+            "club": "APV",
+            "rating": 988
+          }
+        },
+        {
+          "division": "7ma División",
+          "round": "4tos de final",
+          "won": false,
+          "score": [
+            1,
+            2
+          ],
+          "sets": [
+            [
+              11,
+              9
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              4,
+              11
+            ]
+          ],
+          "rating": 907,
+          "ratingDelta": -7,
+          "opponent": {
+            "id": 30233,
+            "name": "Agustin Angel Kurz",
+            "club": "APV",
+            "rating": 1027
+          }
+        }
+      ]
+    },
+    {
+      "id": 10757,
+      "name": "32° Torneo Cho-lei Nittaku Ateneo Popular de Versailles",
+      "date": "2026-09-27",
+      "ratingDelta": -9,
+      "matches": [
+        {
+          "division": "8va División",
+          "round": "Grupo G",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              5
+            ],
+            [
+              11,
+              5
+            ]
+          ],
+          "rating": 916,
+          "ratingDelta": 10,
+          "opponent": {
+            "id": 30835,
+            "name": "Lucila Jazmín Dominguez",
+            "club": "APV",
+            "rating": 920
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "Grupo G",
+          "won": false,
+          "score": [
+            1,
+            2
+          ],
+          "sets": [
+            [
+              8,
+              11
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              15,
+              17
+            ]
+          ],
+          "rating": 916,
+          "ratingDelta": -10,
+          "opponent": {
+            "id": 29169,
+            "name": "Fernando Leonel Siciliano",
+            "club": "APV",
+            "rating": 931
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "16vos de final",
+          "won": false,
+          "score": [
+            0,
+            2
+          ],
+          "sets": [
+            [
+              7,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          "rating": 916,
+          "ratingDelta": -9,
+          "opponent": {
+            "id": 29876,
+            "name": "Kevin Anthony Grattan Plunkett",
+            "club": "APV",
+            "rating": 960
+          }
+        }
+      ]
+    },
+    {
+      "id": 10706,
+      "name": "1046° Torneo Butterfly - Ciudad de Vicente López",
+      "date": "2026-07-09",
+      "ratingDelta": -19,
+      "matches": [
+        {
+          "division": "8va División",
+          "round": "Grupo B",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              7
+            ],
+            [
+              11,
+              4
+            ]
+          ],
+          "rating": 935,
+          "ratingDelta": 5,
+          "opponent": {
+            "id": 29456,
+            "name": "Gabriel Marcelo Morandi",
+            "club": "TOM",
+            "rating": 724
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "Grupo B",
+          "won": false,
+          "score": [
+            1,
+            2
+          ],
+          "sets": [
+            [
+              11,
+              7
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "rating": 935,
+          "ratingDelta": -10,
+          "opponent": {
+            "id": 29122,
+            "name": "German Vasen",
+            "club": "ATR",
+            "rating": 920
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "Grupo B",
+          "won": false,
+          "score": [
+            0,
+            2
+          ],
+          "sets": [
+            [
+              10,
+              12
+            ],
+            [
+              4,
+              11
+            ]
+          ],
+          "rating": 935,
+          "ratingDelta": -10,
+          "opponent": {
+            "id": 17508,
+            "name": "Angel Sercheyan",
+            "club": "RIO",
+            "rating": 948
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "4tos de final",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              4
+            ],
+            [
+              11,
+              5
+            ]
+          ],
+          "rating": 935,
+          "ratingDelta": 5,
+          "opponent": {
+            "id": 29286,
+            "name": "Eduardo Repetto",
+            "club": null,
+            "rating": 733
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "Semifinal",
+          "won": false,
+          "score": [
+            0,
+            2
+          ],
+          "sets": [
+            [
+              5,
+              11
+            ],
+            [
+              4,
+              11
+            ]
+          ],
+          "rating": 935,
+          "ratingDelta": -9,
+          "opponent": {
+            "id": 30156,
+            "name": "Matias Kychenthal",
+            "club": "ATR",
+            "rating": 960
+          }
+        }
+      ]
+    },
+    {
+      "id": 10603,
+      "name": "30° Torneo Cho-lei Nittaku Ateneo Popular de Versailles",
+      "date": "2026-07-05",
+      "ratingDelta": 25,
+      "matches": [
+        {
+          "division": "8va División",
+          "round": "Grupo B",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              6
+            ],
+            [
+              11,
+              1
+            ]
+          ],
+          "rating": 910,
+          "ratingDelta": 8,
+          "opponent": {
+            "id": 30283,
+            "name": "Andric Dolande",
+            "club": "STP",
+            "rating": 843
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "Grupo B",
+          "won": false,
+          "score": [
+            0,
+            2
+          ],
+          "sets": [
+            [
+              5,
+              11
+            ],
+            [
+              8,
+              11
+            ]
+          ],
+          "rating": 910,
+          "ratingDelta": -9,
+          "opponent": {
+            "id": 30093,
+            "name": "Ariel Esteban Serpone",
+            "club": "APV",
+            "rating": 959
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "16vos de final",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              6
+            ],
+            [
+              11,
+              8
+            ]
+          ],
+          "rating": 910,
+          "ratingDelta": 10,
+          "opponent": {
+            "id": 29583,
+            "name": "Claudio Omar Noseda",
+            "club": "APV",
+            "rating": 923
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "8vos de final",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              12,
+              10
+            ],
+            [
+              11,
+              9
+            ]
+          ],
+          "rating": 910,
+          "ratingDelta": 12,
+          "opponent": {
+            "id": 28945,
+            "name": "Leonardo Buscetti",
+            "club": "APV",
+            "rating": 945
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "4tos de final",
+          "won": true,
+          "score": [
+            2,
+            0
+          ],
+          "sets": [
+            [
+              11,
+              6
+            ],
+            [
+              12,
+              10
+            ]
+          ],
+          "rating": 910,
+          "ratingDelta": 12,
+          "opponent": {
+            "id": 29169,
+            "name": "Fernando Leonel Siciliano",
+            "club": "APV",
+            "rating": 956
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "Semifinal",
+          "won": false,
+          "score": [
+            0,
+            2
+          ],
+          "sets": [
+            [
+              8,
+              11
+            ],
+            [
+              5,
+              11
+            ]
+          ],
+          "rating": 910,
+          "ratingDelta": -8,
+          "opponent": {
+            "id": 29305,
+            "name": "Fabrizio Walesberg",
+            "club": "TOM",
+            "rating": 971
+          }
+        }
+      ]
+    },
+    {
+      "id": 10548,
+      "name": "28° Torneo Cho-lei Nittaku Ateneo Popular de Versailles",
+      "date": "2026-06-07",
+      "ratingDelta": -10,
+      "matches": [
+        {
+          "division": "8va División",
+          "round": "Grupo H",
+          "won": true,
+          "score": [
+            2,
+            1
+          ],
+          "sets": [
+            [
+              11,
+              9
+            ],
+            [
+              14,
+              16
+            ],
+            [
+              11,
+              9
+            ]
+          ],
+          "rating": 920,
+          "ratingDelta": 10,
+          "opponent": {
+            "id": 28844,
+            "name": "Federico Melograna",
+            "club": "TOM",
+            "rating": 900
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "Grupo H",
+          "won": false,
+          "score": [
+            0,
+            2
+          ],
+          "sets": [
+            [
+              9,
+              11
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "rating": 920,
+          "ratingDelta": -10,
+          "opponent": {
+            "id": 30093,
+            "name": "Ariel Esteban Serpone",
+            "club": "APV",
+            "rating": 911
+          }
+        },
+        {
+          "division": "8va División",
+          "round": "16vos de final",
+          "won": false,
+          "score": [
+            1,
+            2
+          ],
+          "sets": [
+            [
+              6,
+              11
+            ],
+            [
+              13,
+              11
+            ],
+            [
+              4,
+              11
+            ]
+          ],
+          "rating": 920,
+          "ratingDelta": -10,
+          "opponent": {
+            "id": 28489,
+            "name": "Leonardo Pablo Perticaro",
+            "club": "YUP",
+            "rating": 924
+          }
+        }
+      ]
+    }
+  ]
+}

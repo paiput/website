@@ -1,0 +1,40 @@
+name: Update table tennis stats
+
+on:
+  schedule:
+    # Mondays at 12:00 UTC (09:00 in Buenos Aires), after weekend tournaments
+    - cron: '0 12 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-table-tennis
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/setup@v3
+        with:
+          version: 12
+          runtime: node@24
+          cache: true
+
+      - name: Scrape stats
+        run: pnpm scrape:tt
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- src/data/table-tennis.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/table-tennis.json
+          git commit -m "chore: update table tennis stats"
+          git push

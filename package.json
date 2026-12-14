@@ -9,12 +9,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "scrape:tt": "node scripts/scrape-table-tennis.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",
     "astro": "^6.1.2",
     "sharp": "^0.35.3",
     "tailwindcss": "^4.2.2"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0"
   }
 }

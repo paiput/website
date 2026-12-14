@@ -1,0 +1,395 @@
+---
+import Layout from '../layouts/Layout.astro'
+import data from '../data/table-tennis.json'
+
+type Tournament = (typeof data.tournaments)[number]
+type Match = Tournament['matches'][number]
+
+const { profile, tournaments, updatedAt, source } = data
+
+const matches = tournaments.flatMap((tournament) => tournament.matches)
+
+const record = (list: Match[]) => {
+  const wins = list.filter((match) => match.won).length
+  return { wins, losses: list.length - wins, total: list.length }
+}
+
+const formatRecord = (wins: number, losses: number) => `${wins}w – ${losses}l`
+
+const percent = (value: number, total: number) =>
+  total ? `${Math.round((value / total) * 100)}%` : '—'
+
+const signed = (value: number) => (value > 0 ? `+${value}` : `${value}`)
+
+const formatNumber = (value: number) => value.toLocaleString('en-US')
+
+const formatDate = (
+  date: string,
+  options: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric' },
+) =>
+  new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'UTC' }).format(
+    new Date(date),
+  )
+
+const currentYear = updatedAt.slice(0, 4)
+
+const formatTournamentDate = (date: string) =>
+  formatDate(date, {
+    month: 'short',
+    day: 'numeric',
+    year: date.startsWith(currentYear) ? undefined : 'numeric',
+  })
+
+const ordinal = (value: number) => {
+  const suffixes = ['th', 'st', 'nd', 'rd']
+  const rest = value % 100
+  return `${value}${suffixes[(rest - 20) % 10] ?? suffixes[rest] ?? suffixes[0]}`
+}
+
+const divisionNumber = (division: string | null) =>
+  division?.match(/^(\d+)/)?.[1]
+
+const formatDivision = (division: string | null) => {
+  const number = divisionNumber(division)
+  return number ? ordinal(Number(number)) : division
+}
+
+const tournamentUrl = (id: number) =>
+  new URL(`partidos_xtorneo.asp?codigo=${id}`, source).href
+
+const placement = (list: Match[]) => {
+  const final = list.find((match) => match.round?.toLowerCase() === 'final')
+  if (final) return final.won ? '1st place' : '2nd place'
+  const semifinalLost = list.some(
+    (match) => match.round?.toLowerCase() === 'semifinal' && !match.won,
+  )
+  return semifinalLost ? '3rd place' : null
+}
+
+// Stats
+const overall = record(matches)
+
+const sets = matches.flatMap((match) => match.sets)
+const setsWon = sets.filter(([own, rival]) => own > rival).length
+const pointsWon = sets.reduce((sum, [own]) => sum + own, 0)
+const pointsLost = sets.reduce((sum, [, rival]) => sum + rival, 0)
+
+const deciders = record(
+  matches.filter(({ score: [own, rival] }) => Math.abs(own - rival) === 1),
+)
+const vsHigherRated = record(
+  matches.filter((match) => match.opponent.rating > match.rating),
+)
+
+const breakdown = [
+  {
+    label: 'Sets',
+    value: formatRecord(setsWon, sets.length - setsWon),
+    detail: percent(setsWon, sets.length),
+  },
+  {
+    label: 'Points',
+    value: `${formatNumber(pointsWon)}–${formatNumber(pointsLost)}`,
+    detail: percent(pointsWon, pointsWon + pointsLost),
+  },
+  {
+    label: 'Deciding sets',
+    value: formatRecord(deciders.wins, deciders.losses),
+    detail: percent(deciders.wins, deciders.total),
+  },
+  {
+    label: 'Against higher rated',
+    value: formatRecord(vsHigherRated.wins, vsHigherRated.losses),
+    detail: percent(vsHigherRated.wins, vsHigherRated.total),
+  },
+]
+
+const highlights = [
+  {
+    label: 'Rating',
+    value: String(profile.rating),
+    detail: `${signed(profile.lastRankingVariation)} last ranking`,
+  },
+  {
+    label: 'Ranking',
+    value: `#${formatNumber(profile.rankingPosition)}`,
+    detail: `${formatDivision(profile.division)} division`,
+  },
+  {
+    label: 'Win rate',
+    value: percent(overall.wins, overall.total),
+    detail: formatRecord(overall.wins, overall.losses),
+  },
+  {
+    label: 'Matches',
+    value: String(overall.total),
+    detail: `${overall.wins} won`,
+  },
+  {
+    label: 'Tournaments',
+    value: String(tournaments.length),
+    detail: `Since ${formatDate(profile.joinedAt, { month: 'short', year: 'numeric' })}`,
+  },
+  {
+    label: 'Podiums',
+    value: String(profile.podiums.total),
+    detail:
+      [
+        profile.podiums.first && `${profile.podiums.first}× 1st`,
+        profile.podiums.second && `${profile.podiums.second}× 2nd`,
+        profile.podiums.third && `${profile.podiums.third}× 3rd`,
+      ]
+        .filter(Boolean)
+        .join(', ') || 'Not yet',
+  },
+]
+
+// Rating chart
+const chronological = tournaments.toReversed()
+const initialRating = chronological[0]?.matches[0]?.rating ?? profile.rating
+
+const history = chronological.reduce(
+  (points, tournament) => [
+    ...points,
+    {
+      rating: points.at(-1)!.rating + tournament.ratingDelta,
+      title: `${formatDate(tournament.date)} · ${tournament.name} · ${signed(tournament.ratingDelta)}`,
+    },
+  ],
+  [{ rating: initialRating, title: 'Starting rating' }],
+)
+
+const ratings = history.map(({ rating }) => rating)
+const padding = Math.max(20, (Math.max(...ratings) - Math.min(...ratings)) * 0.2)
+const low = Math.min(...ratings) - padding
+const high = Math.max(...ratings) + padding
+
+const tickStep = 50
+const ticks = Array.from(
+  { length: Math.floor(high / tickStep) - Math.ceil(low / tickStep) + 1 },
+  (_, index) => (Math.ceil(low / tickStep) + index) * tickStep,
+)
+
+const toY = (rating: number) => ((high - rating) / (high - low)) * 100
+const points = history.map((point, index) => ({
+  ...point,
+  x: history.length > 1 ? (index / (history.length - 1)) * 100 : 50,
+  y: toY(point.rating),
+}))
+
+const line = points.map(({ x, y }) => `${x},${y}`).join(' ')
+const area = `0,100 ${line} 100,100`
+
+const chartLabel = `Rating went from ${initialRating} to ${ratings.at(-1)} over ${tournaments.length} tournaments.`
+
+const updatedLabel = new Intl.DateTimeFormat('en-US', {
+  dateStyle: 'long',
+  timeZone: 'America/Argentina/Buenos_Aires',
+}).format(new Date(updatedAt))
+---
+
+<Layout title="Table Tennis - Lucas Piputto">
+  <article class="mx-auto flex max-w-prose flex-col gap-14 pt-9 pb-22">
+    <header class="flex flex-col gap-4">
+      <h1 class="text-4xl font-semibold">Table Tennis</h1>
+      <p class="text-secondary-foreground">
+        My stats in the <a
+          href={source}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-external text-foreground">TMT circuit</a
+        >, playing for {profile.club}.
+      </p>
+      <p class="text-sm text-secondary-foreground">
+        Last updated <time datetime={updatedAt}>{updatedLabel}</time>
+      </p>
+    </header>
+
+    <dl
+      class="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-divider pt-8 sm:grid-cols-3"
+    >
+      {
+        highlights.map(({ label, value, detail }) => (
+          <div class="flex flex-col gap-1">
+            <dt class="text-sm text-secondary-foreground">{label}</dt>
+            <dd class="text-3xl font-semibold tabular-nums">{value}</dd>
+            <dd class="text-sm text-secondary-foreground">{detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="text-sm text-secondary-foreground">Rating</h2>
+      <div class="border-t border-divider pt-8">
+        <div class="relative h-44" role="img" aria-label={chartLabel}>
+          <div class="absolute inset-y-0 right-12 left-0">
+            <svg
+              class="absolute inset-0 h-full w-full overflow-visible"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              {
+                ticks.map((tick) => (
+                  <line
+                    x1="0"
+                    x2="100"
+                    y1={toY(tick)}
+                    y2={toY(tick)}
+                    class="stroke-divider"
+                    stroke-dasharray="2 4"
+                    vector-effect="non-scaling-stroke"
+                  />
+                ))
+              }
+              <polygon points={area} fill="currentColor" fill-opacity="0.05" />
+              <polyline
+                points={line}
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+
+            {
+              points.map(({ x, y, rating, title }) => (
+                <span
+                  class="chart-point absolute size-2 -translate-1/2 rounded-full border-[1.5px] border-foreground bg-background"
+                  style={`left: ${x}%; top: ${y}%`}
+                  title={`${title} → ${rating}`}
+                />
+              ))
+            }
+          </div>
+
+          {
+            ticks.map((tick) => (
+              <span
+                class="absolute right-0 -translate-y-1/2 text-xs text-secondary-foreground tabular-nums"
+                style={`top: ${toY(tick)}%`}
+                aria-hidden="true"
+              >
+                {tick}
+              </span>
+            ))
+          }
+        </div>
+
+        {
+          chronological.length > 0 && (
+            <div class="mt-3 mr-12 flex justify-between text-xs text-secondary-foreground">
+              <span>
+                {formatDate(chronological[0].date, {
+                  month: 'short',
+                  year: 'numeric',
+                })}
+              </span>
+              <span>
+                {formatDate(chronological.at(-1)!.date, {
+                  month: 'short',
+                  year: 'numeric',
+                })}
+              </span>
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="text-sm text-secondary-foreground">Breakdown</h2>
+      <dl>
+        {
+          breakdown.map(({ label, value, detail }) => (
+            <div class="flex items-baseline justify-between gap-4 border-t border-divider py-4">
+              <dt class="text-secondary-foreground">{label}</dt>
+              <dd class="flex items-baseline gap-3 text-right tabular-nums">
+                {value}
+                <span class="w-10 text-sm text-secondary-foreground">
+                  {detail}
+                </span>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="text-sm text-secondary-foreground">Tournaments</h2>
+      <ol>
+        {
+          tournaments.map((tournament) => {
+            const { wins, losses } = record(tournament.matches)
+            const divisions = [
+              ...new Set(tournament.matches.map((match) => match.division)),
+            ]
+            const result = divisions
+              .map((division) =>
+                placement(
+                  tournament.matches.filter(
+                    (match) => match.division === division,
+                  ),
+                ),
+              )
+              .find(Boolean)
+
+            return (
+              <li class="border-t border-divider">
+                <a
+                  href={tournamentUrl(tournament.id)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group flex flex-col gap-1 py-5 sm:flex-row sm:gap-6"
+                >
+                  <span class="text-sm/[24px] text-secondary-foreground sm:w-24 sm:shrink-0">
+                    {formatTournamentDate(tournament.date)}
+                  </span>
+                  <span class="flex min-w-0 flex-1 items-start justify-between gap-4">
+                    <span class="flex flex-col gap-1">
+                      <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <span class="underline decoration-transparent decoration-1 underline-offset-3 transition-[text-decoration-color] duration-200 ease-out group-hover:decoration-current group-focus-visible:decoration-current">
+                          {tournament.name}
+                        </span>
+                        {result && (
+                          <span class="rounded-full bg-code-surface px-2 py-0.5 text-xs text-secondary-foreground">
+                            {result}
+                          </span>
+                        )}
+                      </span>
+                      <span class="text-sm text-secondary-foreground">
+                        {divisions.map(formatDivision).join(' & ')} division ·{' '}
+                        {formatRecord(wins, losses)}
+                      </span>
+                    </span>
+                    <span class="flex items-center gap-3 text-sm/[24px] tabular-nums">
+                      {signed(tournament.ratingDelta)}
+                      <span aria-hidden="true" class="text-secondary-foreground">
+                        ↗
+                      </span>
+                    </span>
+                  </span>
+                </a>
+              </li>
+            )
+          })
+        }
+      </ol>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .chart-point {
+    transition: scale 150ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .chart-point:hover {
+      scale: 1.5;
+    }
+  }
+</style>
