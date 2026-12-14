@@ -5,6 +5,7 @@ repository: 'https://github.com/PointWall/pointwall'
 url: 'https://pointwall.com.ar'
 year: 2023
 tag: 'Project'
+featured: true
 ---
 
 ## What is PointWall?

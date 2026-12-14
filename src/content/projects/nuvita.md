@@ -7,4 +7,5 @@ description: 'Nuvita is a platform for hosting and sharing files and videos. Use
 url: 'https://nuvita.so/'
 year: 2026
 tag: 'Project'
+featured: true
 ---

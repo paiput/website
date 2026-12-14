@@ -3,14 +3,35 @@ import { getCollection } from 'astro:content'
 import Layout from '../layouts/Layout.astro'
 import SocialLinks from '../components/SocialLinks.astro'
 
-const projects = await getCollection('projects')
+const ENTRIES_PER_YEAR = 2
+
+const projects = (await getCollection('projects', ({ data }) => data.featured))
+  .map(({ id, body, data }) => ({
+    id,
+    year: data.year ?? 0,
+    name: data.name,
+    description: data.description,
+    tag: data.tag,
+    href: body ? `/${id}` : undefined,
+  }))
+
+const hackathons = (
+  await getCollection('hackathons', ({ data }) => data.featured)
+).map(({ id, data }) => ({
+  id,
+  year: data.start.getUTCFullYear(),
+  name: data.name,
+  description: data.description,
+  tag: data.result ?? (data.role === 'mentor' ? 'Mentor' : 'Hackathon'),
+  href: `/hackathons#${id}`,
+}))
 
 const log = Object.entries(
-  Object.groupBy(projects, ({ data }) => data.year ?? 0),
+  Object.groupBy([...projects, ...hackathons], ({ year }) => year),
 )
   .map(([year, entries]) => ({
     year: Number(year),
-    entries: entries ?? [],
+    entries: (entries ?? []).slice(0, ENTRIES_PER_YEAR),
   }))
   .sort((a, b) => b.year - a.year)
 ---
@@ -31,9 +52,14 @@ const log = Object.entries(
     <section class="flex flex-col gap-4">
       <div class="flex items-start justify-between">
         <h2 class="text-sm text-secondary-foreground">Log</h2>
-        <a href="/projects" class="text-sm">
-          All projects <span aria-hidden="true">→</span>
-        </a>
+        <div class="flex gap-4">
+          <a href="/projects" class="text-sm">
+            All projects <span aria-hidden="true">→</span>
+          </a>
+          <a href="/hackathons" class="text-sm">
+            All hackathons <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
 
       <ol>
@@ -44,29 +70,27 @@ const log = Object.entries(
                 {year || '—'}
               </span>
               <ul class="flex min-w-0 flex-1 flex-col gap-5">
-                {entries.map(({ id, body, data: project }) => (
+                {entries.map(({ name, description, tag, href }) => (
                   <li class="flex flex-col gap-1">
                     <div class="flex items-center gap-2.5">
-                      {body ? (
+                      {href ? (
                         <a
-                          href={`/${id}`}
+                          href={href}
                           class="text-label underline-offset-2 hover:underline"
                         >
-                          {project.name}
+                          {name}
                         </a>
                       ) : (
-                        <span class="text-label">{project.name}</span>
+                        <span class="text-label">{name}</span>
                       )}
-                      {project.tag && (
+                      {tag && (
                         <span class="rounded-full bg-code-surface px-2 py-0.5 text-xs text-secondary-foreground">
-                          {project.tag}
+                          {tag}
                         </span>
                       )}
                     </div>
-                    {project.description && (
-                      <p class="text-secondary-foreground">
-                        {project.description}
-                      </p>
+                    {description && (
+                      <p class="text-secondary-foreground">{description}</p>
                     )}
                   </li>
                 ))}

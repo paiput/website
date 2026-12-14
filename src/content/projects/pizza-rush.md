@@ -13,4 +13,5 @@ url: 'https://hackaton-paisanos.vercel.app/'
 repository: 'https://github.com/paiput/hackaton-paisanos'
 year: 2025
 tag: 'Hackathon'
+featured: true
 ---

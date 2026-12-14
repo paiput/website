@@ -1,0 +1,100 @@
+---
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+import { getCollection } from 'astro:content'
+import Layout from '../layouts/Layout.astro'
+
+const covers = import.meta.glob<ImageMetadata>(
+  '../assets/hackathons/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true, import: 'default' },
+)
+
+const coverFor = (id: string) =>
+  Object.entries(covers).find(([path]) =>
+    path.split('/').pop()?.startsWith(`${id}.`),
+  )?.[1]
+
+const dateFormat = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+const formatDate = (start: Date, end?: Date) =>
+  end ? dateFormat.formatRange(start, end) : dateFormat.format(start)
+
+const hackathons = (await getCollection('hackathons')).sort(
+  (a, b) => b.data.start.getTime() - a.data.start.getTime(),
+)
+
+const sections = [
+  {
+    title: 'Competed',
+    entries: hackathons.filter(({ data }) => data.role === 'competitor'),
+  },
+  {
+    title: 'Mentored',
+    entries: hackathons.filter(({ data }) => data.role === 'mentor'),
+  },
+]
+---
+
+<Layout title="Hackathons - Lucas Piputto">
+  <div class="mx-auto flex max-w-prose flex-col gap-12 pt-9 pb-22">
+    <h1 class="text-4xl font-semibold">Hackathons</h1>
+
+    {
+      sections.map(({ title, entries }) => (
+        <section class="flex flex-col gap-4">
+          <h2 class="text-sm text-secondary-foreground">{title}</h2>
+          <ul>
+            {entries.map(({ id, data: hackathon }) => {
+              const cover = coverFor(id)
+
+              return (
+                <li
+                  id={id}
+                  class="flex scroll-mt-6 flex-col gap-4 border-t border-divider py-6 sm:flex-row sm:gap-6"
+                >
+                  {cover && (
+                    <Image
+                      src={cover}
+                      alt={hackathon.name}
+                      widths={[320, 640, 1280]}
+                      sizes="(min-width: 640px) 160px, 100vw"
+                      class="aspect-4/3 w-full rounded-md object-cover sm:aspect-square sm:w-40 sm:shrink-0"
+                    />
+                  )}
+                  <div class="flex min-w-0 flex-1 flex-col gap-1">
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <h3 class="text-label">{hackathon.name}</h3>
+                      {hackathon.result && (
+                        <span
+                          class:list={[
+                            'rounded-full bg-code-surface px-2 py-0.5 text-xs',
+                            hackathon.won
+                              ? 'text-foreground'
+                              : 'text-secondary-foreground',
+                          ]}
+                        >
+                          {hackathon.result}
+                        </span>
+                      )}
+                    </div>
+                    <p class="text-sm text-secondary-foreground">
+                      {formatDate(hackathon.start, hackathon.end)} ·{' '}
+                      {hackathon.organizer}
+                      {hackathon.location && ` · ${hackathon.location}`}
+                    </p>
+                    <p class="mt-1">{hackathon.description}</p>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Layout>

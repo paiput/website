@@ -1,0 +1,88 @@
+- id: hackaiol
+  name: 'HackaIOL'
+  role: competitor
+  start: 2026-12-12
+  organizer: 'IEEE Computer Society ITBA × IOL'
+  location: 'Buenos Aires'
+  description: 'One-day hackathon to build on top of the IOL MCP, which connects investment accounts to AI assistants.'
+  result: '1st place'
+  won: true
+  featured: true
+
+- id: picanthon
+  name: 'Picanthon'
+  role: competitor
+  start: 2026-05-28
+  organizer: 'Picante × Google'
+  location: 'Google Argentina offices'
+  description: 'Build a Chrome extension in a few hours. Fun and weird ideas over startup pitches.'
+
+- id: aleph-hackathon
+  name: 'Aleph Hackathon'
+  role: competitor
+  start: 2026-03-20
+  end: 2026-03-22
+  organizer: 'Crecimiento'
+  location: 'Aleph Hub, Buenos Aires'
+  description: 'Fifth edition, with tracks in crypto, AI, biotech and robotics. We competed in the AI track.'
+
+- id: midnight-hackathon
+  name: 'Midnight Hackathon'
+  role: competitor
+  start: 2025-08-23
+  end: 2025-08-24
+  organizer: 'Midnight'
+  location: 'The Works Catalinas, Buenos Aires'
+  description: '24 hours to build privacy-focused apps on Midnight, a zero-knowledge blockchain.'
+
+- id: vibe-a-startup
+  name: 'Vibe a Startup'
+  role: competitor
+  start: 2025-07-26
+  organizer: 'Paisanos, Empremafia, O(n) Club, 021 and Humai'
+  location: 'Tiendanube offices, Buenos Aires'
+  description: '12 hours to build and launch a mobile app, focused on product and business model. Our MVP broke right before the demo.'
+
+- id: game-jam
+  name: 'Game Jam'
+  role: competitor
+  start: 2025-05-31
+  organizer: 'Paisanos'
+  location: 'Buenos Aires'
+  description: 'First vibe-coding game jam in Latin America. One day to build a game.'
+  result: '4th place'
+
+- id: bootcamp-emprendedores
+  name: 'Bootcamp Emprendedores'
+  role: competitor
+  start: 2025-05-23
+  end: 2025-05-25
+  organizer: 'Trama ITBA'
+  location: 'Buenos Aires'
+  description: 'Three-day entrepreneurship competition. 160 university students in teams of five, taking a business idea from zero to pitch.'
+  featured: true
+
+- id: belo-buildathon
+  name: 'belo Agentic Banking Buildathon'
+  role: mentor
+  start: 2026-10-28
+  organizer: 'belo'
+  location: 'belo offices, Buenos Aires'
+  description: '10-hour buildathon on the belo MCP, which connects AI agents to its financial tools.'
+
+- id: halketon
+  name: 'Halketon'
+  role: mentor
+  start: 2026-06-06
+  organizer: 'Paisanos, Crecimiento, fardo and Querido Lunes'
+  location: 'Aleph Hub, Buenos Aires'
+  description: '12-hour hackathon building open-source tools for 18 NGOs.'
+
+- id: y-hat-business-hackathon
+  name: 'Y-Hat Business Hackathon'
+  role: mentor
+  start: 2026-06-05
+  end: 2026-06-07
+  organizer: 'Y-Hat'
+  location: 'Exactas, University of Buenos Aires'
+  description: 'Three days to turn an idea into a business pitch, across Deep Tech, AI and Fintech tracks.'
