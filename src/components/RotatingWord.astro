@@ -1,0 +1,120 @@
+---
+interface Props {
+  words: string[]
+}
+
+const { words } = Astro.props
+const [first] = words
+---
+
+<script>
+  const INTERVAL = 3000
+  const DURATION = 350
+  const STAGGER = 50
+  const ENTER_OFFSET = 150
+  const DISTANCE = '0.5em'
+  const EASE_IN = 'cubic-bezier(0.55, 0.055, 0.675, 0.19)'
+  const EASE_OUT = 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+  const EASE_IN_OUT = 'cubic-bezier(0.645, 0.045, 0.355, 1)'
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+
+  const createWord = (text: string) => {
+    const word = document.createElement('span')
+    word.className = 'inline-block'
+    for (const char of text) {
+      const letter = document.createElement('span')
+      letter.className = 'inline-block'
+      letter.textContent = char
+      word.append(letter)
+    }
+    return word
+  }
+
+  for (const rotator of document.querySelectorAll<HTMLElement>(
+    '[data-rotating-word]',
+  )) {
+    const words: string[] = JSON.parse(rotator.dataset.words ?? '[]')
+    if (words.length < 2) continue
+
+    let index = 0
+    let current = rotator.firstElementChild as HTMLElement
+
+    setInterval(() => {
+      if (document.hidden) return
+
+      index = (index + 1) % words.length
+      const prev = current
+      const next = createWord(words[index])
+      next.style.position = 'absolute'
+      next.style.top = '0'
+      next.style.left = '0'
+      rotator.append(next)
+      current = next
+
+      const distance = reducedMotion.matches ? '0' : DISTANCE
+      const prevLetters = [...prev.children] as HTMLElement[]
+      const nextLetters = [...next.children] as HTMLElement[]
+      const total =
+        ENTER_OFFSET +
+        (Math.max(prevLetters.length, nextLetters.length) - 1) * STAGGER +
+        DURATION
+
+      const resize = rotator.animate(
+        { width: [`${prev.offsetWidth}px`, `${next.offsetWidth}px`] },
+        { duration: total, easing: EASE_IN_OUT, fill: 'forwards' },
+      )
+
+      const letters = [
+        ...prevLetters.map((letter, i) =>
+          letter.animate(
+            {
+              transform: ['translateY(0)', `translateY(${distance})`],
+              opacity: [1, 0],
+            },
+            {
+              duration: DURATION,
+              delay: i * STAGGER,
+              easing: EASE_IN,
+              fill: 'forwards',
+            },
+          ),
+        ),
+        ...nextLetters.map((letter, i) =>
+          letter.animate(
+            {
+              transform: [`translateY(-${distance})`, 'translateY(0)'],
+              opacity: [0, 1],
+            },
+            {
+              duration: DURATION,
+              delay: ENTER_OFFSET + i * STAGGER,
+              easing: EASE_OUT,
+              fill: 'backwards',
+            },
+          ),
+        ),
+      ]
+
+      Promise.all([resize, ...letters].map(({ finished }) => finished)).then(
+        () => {
+          next.style.position = ''
+          next.style.top = ''
+          next.style.left = ''
+          prev.remove()
+          resize.cancel()
+        },
+      )
+    }, INTERVAL)
+  }
+</script>
+
+<span class="sr-only">{first}</span><span
+  aria-hidden="true"
+  class="relative inline-block whitespace-nowrap"
+  data-rotating-word
+  data-words={JSON.stringify(words)}
+  ><span class="inline-block"
+    >{[...first].map((char) => <span class="inline-block">{char}</span>)}</span
+  ></span
+>
