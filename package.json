@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "scrape:tt": "node scripts/scrape-table-tennis.mjs"
+    "scrape:tt": "node scripts/scrape-table-tennis.mjs",
+    "textures:vinyls": "node scripts/vinyl-textures.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",

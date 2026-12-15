@@ -2,11 +2,66 @@
 import { getCollection } from 'astro:content'
 import { getImage } from 'astro:assets'
 import Layout from '../layouts/Layout.astro'
+import vinylBase from '../assets/vinyls/vinyl-base.webp'
+import vinylGrooves from '../assets/vinyls/vinyl-grooves.webp'
+import sleeveWear from '../assets/vinyls/sleeve-wear.webp'
 import type { Track } from '../scripts/vinyls/player'
 
 const entries = (await getCollection('vinyls')).sort(
   (a, b) => a.data.order - b.data.order,
 )
+
+// Radii as a percentage of the record's, matching scripts/vinyl-textures.mjs.
+const FIRST_GROOVE = 95.8
+const INNERMOST_GROOVE = 40 // where a full side ends
+const FULL_SIDE = 24 * 60
+const GAP = 1 // smooth band between two tracks
+const SOFT = 0.25 // anti-aliased edge
+
+const seconds = (time: string) => {
+  const [minutes, rest] = time.split(':').map(Number)
+  return minutes * 60 + rest
+}
+
+// The groove spirals inward at a steady pace, so each track takes a share of
+// the radius proportional to its length. Short sides finish further out.
+const grooves = (bands = ['24:00']) => {
+  const lengths = bands.map(seconds)
+  const total = lengths.reduce((sum, length) => sum + length, 0)
+  const span =
+    (FIRST_GROOVE - INNERMOST_GROOVE) * Math.min(1, 0.35 + (0.65 * total) / FULL_SIDE)
+  const last = FIRST_GROOVE - span
+
+  let elapsed = 0
+  const tracks = lengths.map((length, index) => {
+    const outer = FIRST_GROOVE - (span * elapsed) / total
+    elapsed += length
+    const inner = FIRST_GROOVE - (span * elapsed) / total
+    return [
+      inner + (index < lengths.length - 1 ? GAP / 2 : 0),
+      outer - (index > 0 ? GAP / 2 : 0),
+    ]
+  })
+  const mask = tracks
+    .reverse()
+    .map(
+      ([inner, outer]) =>
+        `transparent ${(inner - SOFT).toFixed(2)}%, #000 ${inner.toFixed(2)}% ${outer.toFixed(2)}%, transparent ${(outer + SOFT).toFixed(2)}%`,
+    )
+  // The lead-out groove's first turns past the last track.
+  const leadOut = [1.4, 3.2].map((offset) => {
+    const radius = last - offset
+    return `transparent ${(radius - 0.3).toFixed(2)}%, rgb(255 255 255 / 0.06) ${radius.toFixed(2)}%, transparent ${(radius + 0.3).toFixed(2)}%`
+  })
+
+  return [
+    `--grooves: radial-gradient(circle closest-side, ${mask.join(', ')})`,
+    `--lead-out: radial-gradient(circle closest-side, ${leadOut.reverse().join(', ')})`,
+  ].join('; ')
+}
+
+// Flip the shared wear texture so neighbouring sleeves don't wear alike.
+const flips = ['none', 'scaleX(-1)', 'scaleY(-1)', 'rotate(180deg)']
 
 const vinyls = await Promise.all(
   entries.map(async ({ id, data }) => {
@@ -40,7 +95,11 @@ const total = String(vinyls.length).padStart(2, '0')
 ---
 
 <Layout title="Vinyls - Lucas Piputto" padded={false}>
-  <section data-vinyls class="vinyls" style={`--count: ${vinyls.length}`}>
+  <section
+    data-vinyls
+    class="vinyls"
+    style={`--count: ${vinyls.length}; --vinyl-base: url(${vinylBase.src}); --vinyl-grooves: url(${vinylGrooves.src}); --sleeve-wear: url(${sleeveWear.src})`}
+  >
     <h1 class="sr-only">Vinyls</h1>
 
     <div data-stage class="sticky top-0 h-svh overflow-hidden">
@@ -92,7 +151,8 @@ const total = String(vinyls.length).padStart(2, '0')
 
                 <div class="deck" aria-hidden="true">
                   <div class="disc-track">
-                    <div class="disc">
+                    <div class="disc" style={grooves(vinyl.bands)}>
+                      <div class="disc-grooves" />
                       <div data-spin class="disc-spin">
                         <img
                           class="disc-label"
@@ -101,18 +161,22 @@ const total = String(vinyls.length).padStart(2, '0')
                           loading={index > 1 ? 'lazy' : undefined}
                         />
                       </div>
-                      <div class="disc-sheen" />
+                      <div class="disc-label-shade" />
                     </div>
                   </div>
-                  <img
+                  <div
                     class="sleeve"
-                    src={vinyl.cover}
-                    alt=""
-                    width="800"
-                    height="800"
-                    loading={index > 1 ? 'lazy' : undefined}
-                    fetchpriority={index === 0 ? 'high' : undefined}
-                  />
+                    style={`--wear: ${vinyl.wear}; --wear-flip: ${flips[index % flips.length]}`}
+                  >
+                    <img
+                      src={vinyl.cover}
+                      alt=""
+                      width="800"
+                      height="800"
+                      loading={index > 1 ? 'lazy' : undefined}
+                      fetchpriority={index === 0 ? 'high' : undefined}
+                    />
+                  </div>
                 </div>
               </div>
             </li>
@@ -292,15 +356,46 @@ const total = String(vinyls.length).padStart(2, '0')
 
   .sleeve {
     position: relative;
-    display: block;
     width: 100%;
     height: 100%;
+    overflow: hidden;
     border-radius: 2px;
-    object-fit: cover;
     box-shadow:
       0 0 0 1px rgb(0 0 0 / 0.06),
       0 2px 6px rgb(0 0 0 / 0.12),
       0 24px 48px -12px rgb(0 0 0 / 0.35);
+  }
+
+  .sleeve img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sleeve::before,
+  .sleeve::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    content: '';
+  }
+
+  /* Edge and corner wear */
+  .sleeve::before {
+    background: var(--sleeve-wear) center / cover;
+    opacity: var(--wear);
+    transform: var(--wear-flip);
+  }
+
+  /* Soft light from the top right, the same that lights the disc */
+  .sleeve::after {
+    background: linear-gradient(
+      225deg,
+      rgb(255 255 255 / 0.08),
+      transparent 45%,
+      rgb(0 0 0 / 0.06)
+    );
   }
 
   .disc-track {
@@ -309,23 +404,30 @@ const total = String(vinyls.length).padStart(2, '0')
     transform: translate3d(calc(var(--out) * var(--reach)), 0, 0);
   }
 
+  /* The smooth vinyl (rim, run-out, label area) sits under the grooves, which
+     are masked so the gaps between tracks fall where they do on the record.
+     Grooves look the same at any angle, so only the label needs to spin. */
   .disc {
     position: relative;
     width: 100%;
     height: 100%;
     border-radius: 9999px;
     overflow: hidden;
+    background: var(--lead-out), var(--vinyl-base) center / cover;
     box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.5);
+  }
+
+  .disc-grooves {
+    position: absolute;
+    inset: 0;
+    background: var(--vinyl-grooves) center / cover;
+    mask-image: var(--grooves);
   }
 
   .disc-spin {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background:
-      radial-gradient(circle, transparent 0 33%, #0b0b0b 33.5% 36%, transparent 36.5% 96%, #0b0b0b 96.5%),
-      repeating-radial-gradient(circle, #121212 0 1px, #1b1b1b 1px 2.5px),
-      #121212;
     will-change: transform;
   }
 
@@ -346,19 +448,15 @@ const total = String(vinyls.length).padStart(2, '0')
     content: '';
   }
 
-  .disc-sheen {
+  /* The label is pressed into the vinyl: a soft shadow at its edge, and the
+     same light as the rest of the record. */
+  .disc-label-shade {
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: conic-gradient(
-      from 20deg,
-      transparent 0 8%,
-      rgb(255 255 255 / 0.1) 13%,
-      transparent 19% 50%,
-      rgb(255 255 255 / 0.08) 63%,
-      transparent 69%
-    );
-    mask-image: radial-gradient(circle, transparent 0 34%, #000 34.5%);
+    inset: 34%;
+    border-radius: 9999px;
+    background:
+      radial-gradient(circle closest-side, transparent 88%, rgb(0 0 0 / 0.22)),
+      linear-gradient(225deg, rgb(255 255 255 / 0.1), transparent 50%, rgb(0 0 0 / 0.1));
   }
 
   .hint {

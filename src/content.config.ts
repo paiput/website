@@ -42,6 +42,12 @@ const vinyls = defineCollection({
       cover: image(),
       label: image().optional(),
       track: z.string(),
+      // Length of each band (m:ss) on the side whose label is shown, so the
+      // gaps between tracks fall where they do on the record. Tracks that run
+      // into each other without a gap share one band.
+      bands: z.array(z.string().regex(/^\d+:[0-5]\d$/)).optional(),
+      // How much wear to lay over the cover; lower it for scans of used copies.
+      wear: z.number().min(0).max(1).default(1),
       audio: z.string(),
       audioStart: z.number().nonnegative().default(0),
       acquiredAt: z.string().optional(),
