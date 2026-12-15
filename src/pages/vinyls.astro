@@ -1,0 +1,474 @@
+---
+import { getCollection } from 'astro:content'
+import { getImage } from 'astro:assets'
+import Layout from '../layouts/Layout.astro'
+import type { Track } from '../scripts/vinyls/player'
+
+const entries = (await getCollection('vinyls')).sort(
+  (a, b) => a.data.order - b.data.order,
+)
+
+const vinyls = await Promise.all(
+  entries.map(async ({ id, data }) => {
+    const cover = await getImage({
+      src: data.cover,
+      width: 800,
+      height: 800,
+      format: 'webp',
+    })
+    const label = data.label
+      ? await getImage({ src: data.label, width: 320, height: 320, format: 'webp' })
+      : undefined
+
+    return { id, ...data, cover: cover.src, label: label?.src }
+  }),
+)
+
+const tracks: Track[] = vinyls.map(
+  ({ id, title, artist, track, audio, audioStart, cover }) => ({
+    id,
+    title,
+    artist,
+    track,
+    audio,
+    audioStart,
+    cover,
+  }),
+)
+
+const total = String(vinyls.length).padStart(2, '0')
+---
+
+<Layout title="Vinyls - Lucas Piputto" padded={false}>
+  <section data-vinyls class="vinyls" style={`--count: ${vinyls.length}`}>
+    <h1 class="sr-only">Vinyls</h1>
+
+    <div data-stage class="sticky top-0 h-svh overflow-hidden">
+      <ol data-records class="absolute inset-0">
+        {
+          vinyls.map((vinyl, index) => (
+            <li
+              data-record
+              data-offscreen={index > 0 ? '' : undefined}
+              class="record absolute inset-0"
+              style={`--accent: ${vinyl.color}; --y: ${index > 0 ? 1 : 0}; --out: 0; --fade: ${index > 0 ? 0 : 1}`}
+            >
+              <div class="composition">
+                <article class="card flex flex-col gap-4">
+                  <p class="text-label-xs text-secondary-foreground tabular-nums">
+                    {String(index + 1).padStart(2, '0')} / {total}
+                  </p>
+                  <div class="flex flex-col gap-1">
+                    <h2 class="text-2xl leading-tight font-semibold text-balance">
+                      {vinyl.title}
+                    </h2>
+                    <p class="text-secondary-foreground">{vinyl.artist}</p>
+                  </div>
+                  <dl class="grid gap-3 border-t border-divider pt-4 text-label-sm">
+                    <div class="flex flex-col gap-0.5">
+                      <dt class="text-secondary-foreground">Now playing</dt>
+                      <dd>{vinyl.track}</dd>
+                    </div>
+                    {vinyl.year && (
+                      <div class="flex flex-col gap-0.5">
+                        <dt class="text-secondary-foreground">Released</dt>
+                        <dd>{vinyl.year}</dd>
+                      </div>
+                    )}
+                    {vinyl.acquiredAt && (
+                      <div class="flex flex-col gap-0.5">
+                        <dt class="text-secondary-foreground">Acquired</dt>
+                        <dd>{vinyl.acquiredAt}</dd>
+                      </div>
+                    )}
+                    {vinyl.acquiredHow && (
+                      <div class="flex flex-col gap-0.5">
+                        <dt class="text-secondary-foreground">How</dt>
+                        <dd class="text-pretty">{vinyl.acquiredHow}</dd>
+                      </div>
+                    )}
+                  </dl>
+                </article>
+
+                <div class="deck" aria-hidden="true">
+                  <div class="disc-track">
+                    <div class="disc">
+                      <div data-spin class="disc-spin">
+                        <img
+                          class="disc-label"
+                          src={vinyl.label ?? vinyl.cover}
+                          alt=""
+                          loading={index > 1 ? 'lazy' : undefined}
+                        />
+                      </div>
+                      <div class="disc-sheen" />
+                    </div>
+                  </div>
+                  <img
+                    class="sleeve"
+                    src={vinyl.cover}
+                    alt=""
+                    width="800"
+                    height="800"
+                    loading={index > 1 ? 'lazy' : undefined}
+                    fetchpriority={index === 0 ? 'high' : undefined}
+                  />
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p
+        data-hint
+        aria-hidden="true"
+        class="hint pointer-events-none fixed inset-x-0 bottom-8 text-center text-label-sm text-secondary-foreground"
+      >
+        Scroll to play
+      </p>
+
+      <div class="pointer-events-none absolute inset-x-0 bottom-5 flex justify-center">
+        <button
+          type="button"
+          data-top
+          class="back-to-top pointer-events-auto flex cursor-pointer items-center gap-2 rounded-full bg-button px-4 py-2 text-label-sm hover:bg-button-hover active:bg-button-pressed"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 19V5M5 12l7-7 7 7" />
+          </svg>
+          Back to top
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <nav
+    aria-label="Records"
+    class="fixed top-1/2 right-6 z-10 hidden -translate-y-1/2 xl:block"
+  >
+    <ol class="flex flex-col items-end gap-1.5 text-label-xs">
+      {
+        vinyls.map((vinyl, index) => (
+          <li>
+            <button
+              type="button"
+              data-toc-item
+              data-ahead={index > 0 ? '' : undefined}
+              aria-current={index === 0 ? 'true' : undefined}
+              class="toc-item max-w-40 cursor-pointer truncate text-secondary-foreground hover:text-foreground aria-[current=true]:text-foreground"
+            >
+              {vinyl.title}
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <button
+    type="button"
+    data-sound
+    aria-pressed="false"
+    class="sound fixed right-5 bottom-5 z-20 grid cursor-pointer rounded-full bg-button px-4 py-2 text-label-sm transition-colors duration-200 hover:bg-button-hover active:bg-button-pressed"
+  >
+    <span class="sr-only">Sound</span>
+    <span aria-hidden="true" data-state="off" class="sound-state">
+      <svg
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M11 5 6 9H3v6h3l5 4z" />
+        <path d="m16 9 5 6m0-6-5 6" />
+      </svg>
+      Sound off
+    </span>
+    <span aria-hidden="true" data-state="on" class="sound-state">
+      <svg
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M11 5 6 9H3v6h3l5 4z" />
+        <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+      </svg>
+      Sound on
+    </span>
+  </button>
+
+  <script
+    is:inline
+    type="application/json"
+    id="vinyls-data"
+    set:html={JSON.stringify(tracks)}
+  />
+</Layout>
+
+<script>
+  import '../scripts/vinyls/index.ts'
+</script>
+
+<style>
+  .vinyls {
+    /* One 300svh segment per record; the last one stops before its sleeve leaves. */
+    height: calc((var(--count) - 0.15) * 300svh + 100svh);
+  }
+
+  .record {
+    --sleeve: min(56svh, 34vw);
+    --reach: calc(var(--sleeve) * 0.6);
+    --shift: 0px;
+  }
+
+  .record[data-offscreen] {
+    visibility: hidden;
+  }
+
+  .record::before {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 60% 50%,
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent 60%
+    );
+    opacity: var(--out);
+    content: '';
+  }
+
+  .composition {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    height: 100%;
+  }
+
+  .card {
+    flex: none;
+    width: 16rem;
+    opacity: var(--out);
+    transform: translateY(calc((1 - var(--out)) * 0.75rem));
+  }
+
+  .record:not([data-current]) .card {
+    pointer-events: none;
+  }
+
+  .deck {
+    position: relative;
+    flex: none;
+    width: var(--sleeve);
+    height: var(--sleeve);
+    margin-right: var(--reach);
+    transform: translate3d(
+      calc(var(--out) * var(--shift)),
+      calc(var(--y) * (50svh + var(--sleeve) / 2 + 4rem)),
+      0
+    );
+  }
+
+  .sleeve {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 2px;
+    object-fit: cover;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.06),
+      0 2px 6px rgb(0 0 0 / 0.12),
+      0 24px 48px -12px rgb(0 0 0 / 0.35);
+  }
+
+  .disc-track {
+    position: absolute;
+    inset: 2%;
+    transform: translate3d(calc(var(--out) * var(--reach)), 0, 0);
+  }
+
+  .disc {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px -12px rgb(0 0 0 / 0.5);
+  }
+
+  .disc-spin {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      radial-gradient(circle, transparent 0 33%, #0b0b0b 33.5% 36%, transparent 36.5% 96%, #0b0b0b 96.5%),
+      repeating-radial-gradient(circle, #121212 0 1px, #1b1b1b 1px 2.5px),
+      #121212;
+    will-change: transform;
+  }
+
+  .disc-label {
+    position: absolute;
+    inset: 34%;
+    width: 32%;
+    height: 32%;
+    border-radius: 9999px;
+    object-fit: cover;
+  }
+
+  .disc-spin::after {
+    position: absolute;
+    inset: 49%;
+    border-radius: 9999px;
+    background-color: var(--color-background);
+    content: '';
+  }
+
+  .disc-sheen {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: conic-gradient(
+      from 20deg,
+      transparent 0 8%,
+      rgb(255 255 255 / 0.1) 13%,
+      transparent 19% 50%,
+      rgb(255 255 255 / 0.08) 63%,
+      transparent 69%
+    );
+    mask-image: radial-gradient(circle, transparent 0 34%, #000 34.5%);
+  }
+
+  .hint {
+    transition: opacity 300ms ease-out;
+  }
+
+  .hint[data-hidden] {
+    opacity: 0;
+  }
+
+  /* Both states share one grid cell and crossfade: the outgoing one shrinks
+     and blurs away while the incoming one grows back from the same spot. */
+  .sound-state {
+    display: flex;
+    grid-area: 1 / 1;
+    justify-self: center;
+    align-items: center;
+    gap: 0.5rem;
+    transition-property: opacity, transform, filter;
+    transition-duration: 400ms;
+    transition-timing-function: var(--ease-out-quint);
+  }
+
+  .sound[aria-pressed='false'] .sound-state[data-state='on'],
+  .sound[aria-pressed='true'] .sound-state[data-state='off'] {
+    opacity: 0;
+    transform: scale(0.9);
+    filter: blur(4px);
+    transition-duration: 250ms;
+  }
+
+  .toc-item,
+  .back-to-top {
+    transition:
+      color 200ms ease,
+      background-color 200ms ease,
+      opacity 400ms var(--ease-out-quint),
+      transform 400ms var(--ease-out-quint),
+      filter 400ms var(--ease-out-quint),
+      visibility 400ms;
+  }
+
+  .toc-item[data-ahead],
+  .back-to-top:not([data-visible]) {
+    visibility: hidden;
+    opacity: 0;
+    filter: blur(4px);
+    transition-duration: 200ms, 200ms, 200ms, 200ms, 200ms, 200ms;
+  }
+
+  .toc-item[data-ahead] {
+    transform: translateY(-0.25rem);
+  }
+
+  .back-to-top:not([data-visible]) {
+    transform: translateY(0.5rem) scale(0.97);
+  }
+
+  @media (width < 48rem) {
+    .record {
+      --sleeve: min(60vw, 44svh);
+      --reach: calc(var(--sleeve) * 0.4);
+      --shift: calc(var(--reach) / -2);
+    }
+
+    .composition {
+      flex-direction: column-reverse;
+      gap: 2rem;
+    }
+
+    .deck {
+      margin-right: 0;
+    }
+
+    .card {
+      width: min(20rem, calc(100vw - 3rem));
+    }
+  }
+
+  @media (width >= 80rem) {
+    /* Off-center only as much as needed to keep the disc clear of the table of contents. */
+    .composition {
+      padding-right: max(
+        0px,
+        calc(27rem - (100vw - 19rem - var(--sleeve) - var(--reach)))
+      );
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .deck {
+      opacity: var(--fade);
+      transform: none;
+    }
+
+    .card {
+      transform: none;
+    }
+
+    .disc-track {
+      opacity: var(--out);
+      transform: translate3d(var(--reach), 0, 0);
+    }
+
+    .sound[aria-pressed='false'] .sound-state[data-state='on'],
+    .sound[aria-pressed='true'] .sound-state[data-state='off'],
+    .toc-item[data-ahead],
+    .back-to-top:not([data-visible]) {
+      transform: none;
+      filter: none;
+    }
+  }
+</style>

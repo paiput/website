@@ -31,7 +31,27 @@ const hackathons = defineCollection({
   }),
 })
 
+const vinyls = defineCollection({
+  loader: glob({ base: './src/content/vinyls', pattern: '**/*.md' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      artist: z.string(),
+      year: z.number().int().optional(),
+      color: z.string().regex(/^#[0-9a-f]{6}$/i),
+      cover: image(),
+      label: image().optional(),
+      track: z.string(),
+      audio: z.string(),
+      audioStart: z.number().nonnegative().default(0),
+      acquiredAt: z.string().optional(),
+      acquiredHow: z.string().optional(),
+      order: z.number().int().default(0),
+    }),
+})
+
 export const collections = {
   projects,
   hackathons,
+  vinyls,
 }
