@@ -46,6 +46,7 @@ if (root && data) {
   const stage = root.querySelector<HTMLElement>('[data-stage]')!
   const list = root.querySelector<HTMLElement>('[data-records]')!
   const header = document.querySelector<HTMLElement>('body > header')
+  const title = root.querySelector<HTMLElement>('[data-title]')
   const hint = root.querySelector<HTMLElement>('[data-hint]')
   const backToTop = root.querySelector<HTMLButtonElement>('[data-top]')
   const toggle = document.querySelector<HTMLButtonElement>('[data-sound]')
@@ -72,6 +73,8 @@ if (root && data) {
   let rewind: {
     start: number
     from: number
+    to: number
+    toTop: boolean
     duration: number
     outs: number[]
     top: number
@@ -116,15 +119,21 @@ if (root && data) {
     }
   }
 
-  const startRewind = () => {
+  // Rewinds to the top of the page (`to` omitted), or to a record, landing
+  // with its disc out and playing.
+  const startRewind = (to?: number) => {
     if (rewind) return
-    if (reducedMotion.matches) return seek(0)
+    const sectionTop = root.getBoundingClientRect().top + scrollY
+    const target =
+      to === undefined ? 0 : sectionTop + (to + 0.5) * segment()
+    if (reducedMotion.matches) return seek(target)
 
     // Where the strip stands now: the current sleeve, plus how far it has
     // already slid towards the next one.
     const t = position()
     const index = Math.min(records.length - 1, Math.floor(t))
-    const from = index + phase(t - index, IN_END, 1)
+    const from = Math.max(to ?? 0, index + phase(t - index, IN_END, 1))
+    const toTop = to === undefined
 
     // On-screen distance between neighbouring sleeves while zoomed out,
     // mirroring the deck's `50svh + sleeve / 2 + 4rem` offset in CSS.
@@ -136,16 +145,21 @@ if (root && data) {
     rewind = {
       start: performance.now(),
       from,
-      duration: Math.min(1700, 700 + from * 110),
+      to: to ?? 0,
+      toTop,
+      duration: Math.min(1700, 700 + (from - (to ?? 0)) * 110),
       outs: records.map(({ out }) => out),
-      top: root.getBoundingClientRect().top + scrollY,
-      strip: from * gap,
+      top: toTop ? sectionTop : 0,
+      strip: (from - (to ?? 0)) * gap,
     }
     lockScroll(true)
-    // The stage looks the same pinned here as at the bottom, so this jump is
-    // invisible. From here the header slides in with transforms, which move
-    // by fractions of a pixel, unlike the scroll position.
-    scrollTo({ top: rewind.top, behavior: 'instant' })
+    if (to !== undefined) player.preload(to)
+    // The stage looks the same pinned anywhere in the section, so jumping now
+    // is invisible once the title is hidden. Going to the top, the page waits
+    // at the start of the section and the header slides in with transforms,
+    // which move by fractions of a pixel, unlike the scroll position.
+    if (toTop && title) title.style.opacity = '0'
+    scrollTo({ top: toTop ? sectionTop : target, behavior: 'instant' })
     schedule()
   }
 
@@ -160,6 +174,7 @@ if (root && data) {
     let rewound = false
     let shift = 0
     let zoom = 1
+    let reveal = 1
     let layout = (index: number) => {
       const p = t - index
       return {
@@ -171,9 +186,10 @@ if (root && data) {
     if (rewind) {
       // Zoom out while the discs slide home, then travel back (starting halfway
       // through the zoom) along one curve that first moves the strip and then,
-      // for its last stretch, the header and stage so the header slides in.
-      // The zoom eases back in over the end of the travel.
-      const { from, duration, outs, top, strip } = rewind
+      // for its last stretch, the header, title and stage so the header slides in.
+      // The zoom eases back in over the end of the travel. Going to a record
+      // there's no header to bring in; its disc slides out as it lands instead.
+      const { from, to, toTop, duration, outs, top, strip } = rewind
       const elapsed = time - rewind.start
       const end = REWIND_ZOOM_DURATION / 2 + duration
       const settle = easeOut(clamp(elapsed / REWIND_ZOOM_DURATION))
@@ -183,25 +199,33 @@ if (root && data) {
       const travelled =
         rewindEase(clamp((elapsed - REWIND_ZOOM_DURATION / 2) / duration)) *
         (strip + top)
-      const v = strip > 0 ? from * (1 - Math.min(1, travelled / strip)) : 0
+      const v =
+        strip > 0 ? to + (from - to) * (1 - Math.min(1, travelled / strip)) : to
 
       zoom = 1 - (1 - REWIND_ZOOM) * (settle - landing)
       current = Math.round(v)
       layout = (index) => ({
         y: Math.max(-1, Math.min(1, index - v)),
-        out: outs[index] * (1 - settle),
+        out: Math.min(
+          1,
+          outs[index] * (1 - settle) + (!toTop && index === to ? landing : 0),
+        ),
       })
       shift = Math.max(0, travelled - strip)
+      // The title sits at the top of the section, where the page waits during
+      // the travel, so it stays hidden until it lands with the header.
+      if (toTop) reveal = landing
       rewound = elapsed >= end
     }
 
     list.style.transform = zoom === 1 ? '' : `scale(${zoom.toFixed(4)})`
-    for (const element of [header, stage]) {
+    for (const element of [header, title, stage]) {
       if (element) {
         element.style.transform =
           shift && !rewound ? `translateY(${shift.toFixed(2)}px)` : ''
       }
     }
+    if (title) title.style.opacity = reveal < 1 ? reveal.toFixed(3) : ''
 
     levels = records.map((record, index) => {
       const { y, out } = layout(index)
@@ -250,11 +274,12 @@ if (root && data) {
     }
 
     if (rewound) {
-      // The header and stage were shifted by exactly this distance, so
+      // The header, title and stage were shifted by exactly this distance, so
       // swapping the transforms for the real scroll position looks identical.
+      const toTop = rewind?.toTop
       rewind = null
       lockScroll(false)
-      scrollTo({ top: 0, behavior: 'instant' })
+      if (toTop) scrollTo({ top: 0, behavior: 'instant' })
       schedule()
     } else if (rewind || animating) schedule()
     else lastTime = 0
@@ -274,13 +299,10 @@ if (root && data) {
   })
 
   tocItems.forEach((item, index) => {
-    item.addEventListener('click', () => {
-      const top = root.getBoundingClientRect().top + scrollY
-      seek(top + (index + 0.5) * segment())
-    })
+    item.addEventListener('click', () => startRewind(index))
   })
 
-  backToTop?.addEventListener('click', startRewind)
+  backToTop?.addEventListener('click', () => startRewind())
 
   addEventListener('scrollend', stopSeeking)
   for (const type of ['wheel', 'touchstart', 'keydown'] as const) {

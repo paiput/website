@@ -6,7 +6,7 @@ color: '#c76a7e'
 cover: ./covers/the-queen-is-dead.webp
 label: ./covers/the-queen-is-dead-label.webp
 track: Bigmouth Strikes Again
-bands: ['6:23', '2:17', '5:48', '3:36', '2:39']
+bands: ['3:12', '3:15', '2:21', '4:02', '3:14']
 audio: /vinyls/audio/bigmouth-strikes-again.m4a
 order: 9
 ---

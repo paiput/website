@@ -97,10 +97,17 @@ const total = String(vinyls.length).padStart(2, '0')
 <Layout title="Vinyls - Lucas Piputto" padded={false}>
   <section
     data-vinyls
-    class="vinyls"
+    class="vinyls relative"
     style={`--count: ${vinyls.length}; --vinyl-base: url(${vinylBase.src}); --vinyl-grooves: url(${vinylGrooves.src}); --sleeve-wear: url(${sleeveWear.src})`}
   >
-    <h1 class="sr-only">Vinyls</h1>
+    <!-- Over the empty top of the stage, so the first record stays put; it
+         scrolls away once the stage is pinned. -->
+    <div
+      data-title
+      class="absolute inset-x-0 top-0 mx-auto box-content max-w-prose px-6 pt-8 md:pt-17"
+    >
+      <h1 class="text-center text-4xl font-semibold">My vinyls collection</h1>
+    </div>
 
     <div data-stage class="sticky top-0 h-svh overflow-hidden">
       <ol data-records class="absolute inset-0">
