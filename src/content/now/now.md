@@ -1,26 +1,26 @@
 ---
 currently:
+  - label: 'Building'
+    title: 'A game for Mostaza'
+    detail: 'for "Párense de manos"'
+  - label: 'Training'
+    title: 'Table tennis'
+    detail: 'seeing big improvements'
   - label: 'Reading'
     title: 'Sapiens'
     detail: 'almost finishing it'
-  - label: 'Building'
-    title: 'A small project'
-    detail: 'with Jev'
-  - label: 'Studying'
-    title: 'Programming paradigms'
-    detail: 'trying to pass it'
 ---
 
-Last updated: 2026-11-15
+Last updated: 2026-12-17
 
 <br>
 
-Studying to pass a college course that I haven't been spending enough time on lately.
+Recently won [HackaIOL](/hackathons) with two friends, a one-day hackathon to build on top of the IOL MCP.
 
 <br>
 
-Working on a small project with Jev to test these "System One model".
+Noticing big improvements in my [table tennis](/table-tennis) training lately.
 
 <br>
 
-Still reading "Sapiens: A Brief History of Humankind", almost finishing it. Afterwards I might start with some system design book. Open to suggestions.
+Building a game for Mostaza's "Párense de manos" event.
