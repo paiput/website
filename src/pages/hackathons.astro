@@ -68,7 +68,18 @@ const sections = [
                   )}
                   <div class="flex min-w-0 flex-1 flex-col gap-1">
                     <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                      <h3 class="text-label">{hackathon.name}</h3>
+                      <h3 class="text-label">
+                        {hackathon.url ? (
+                          <a
+                            href={hackathon.url}
+                            class="underline-offset-2 hover:underline"
+                          >
+                            {hackathon.name}
+                          </a>
+                        ) : (
+                          hackathon.name
+                        )}
+                      </h3>
                       {hackathon.result && (
                         <span
                           class:list={[

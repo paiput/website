@@ -8,6 +8,7 @@
   result: '1st place'
   won: true
   featured: true
+  url: '/hackaiol'
 
 - id: picanthon
   name: 'Picanthon'

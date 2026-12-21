@@ -25,7 +25,7 @@ const hackathons = (
   name: data.name,
   description: data.description,
   tag: data.result ?? (data.role === 'mentor' ? 'Mentor' : 'Hackathon'),
-  href: `/hackathons#${id}`,
+  href: data.url ?? `/hackathons#${id}`,
 }))
 
 const log = Object.entries(

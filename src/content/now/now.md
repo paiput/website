@@ -15,7 +15,7 @@ Last updated: 2026-12-17
 
 <br>
 
-Recently won [HackaIOL](/hackathons) with two friends, a one-day hackathon to build on top of the IOL MCP.
+Recently won [HackaIOL](/hackaiol) with two friends, a one-day hackathon to build on top of the IOL MCP.
 
 <br>
 
