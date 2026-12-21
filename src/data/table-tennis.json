@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-14T14:16:53.688Z",
+  "updatedAt": "2026-12-21T20:39:53.655Z",
   "source": "https://www.tenisdemesaparatodos.com/jugadores_ficha.asp?codigo=30296",
   "profile": {
     "id": 30296,
     "name": "Lucas Piputto",
     "rating": 1021,
     "division": "7ma",
-    "rankingPosition": 1806,
-    "lastRankingVariation": 80,
+    "rankingPosition": 1808,
+    "lastRankingVariation": null,
     "club": "Ateneo Popular de Versailles",
     "joinedAt": "2026-06-07",
     "podiums": {
