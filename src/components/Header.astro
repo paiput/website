@@ -12,10 +12,14 @@ const links = [
 ]
 
 const projectPaths = (await getCollection('projects')).map(({ id }) => `/${id}`)
+const hackathonPaths = (await getCollection('hackathons'))
+  .map(({ data }) => data.url)
+  .filter((url): url is string => Boolean(url))
 
 const isActive = (href: string) =>
   pathname === href ||
-  (href === '/projects' && projectPaths.includes(pathname))
+  (href === '/projects' && projectPaths.includes(pathname)) ||
+  (href === '/hackathons' && hackathonPaths.includes(pathname))
 ---
 
 <header class="bg-background">

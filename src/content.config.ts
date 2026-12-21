@@ -28,6 +28,7 @@ const hackathons = defineCollection({
     result: z.string().optional(),
     won: z.boolean().default(false),
     featured: z.boolean().default(false),
+    url: z.string().optional(),
   }),
 })
 
