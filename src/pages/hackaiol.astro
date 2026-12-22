@@ -46,9 +46,7 @@ const photos: { src: ImageMetadata; alt: string }[] = [
       <span class="project-entry__year">2026</span>
       <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
         <h1 class="text-5xl font-semibold">HackaIOL</h1>
-        <span
-          class="rounded-full bg-code-surface px-2.5 py-0.5 text-sm text-foreground"
-        >
+        <span class="rounded-full bg-code-surface px-2.5 py-0.5 text-sm text-foreground">
           1st place
         </span>
       </div>
@@ -86,16 +84,11 @@ const photos: { src: ImageMetadata; alt: string }[] = [
 
     <div class="project-entry__content">
       <p class="project-entry__intro">
-        We didn’t plan everything upfront; the ideas came one at a time. First
-        came the Chrome extension, then the investing app with shared goals,
-        and finally Tori. We built all of it in about 6 hours.
+        The challenge was to build something on top of the IOL MCP. We were a
+        team of three and had about 6 hours to go from idea to demo.
       </p>
 
       <h2>Team</h2>
-      <p>
-        We competed as <strong>Gorlami</strong>. This was the only slide we
-        used to introduce the team.
-      </p>
       <figure class="project-entry__figure">
         <Image
           src={gorlamiSlide}
@@ -106,35 +99,39 @@ const photos: { src: ImageMetadata; alt: string }[] = [
         />
       </figure>
 
-      <h2>What we built — IOLX</h2>
+      <h2>What we built</h2>
       <p>
         <a href="https://iolx.tech" target="_blank" rel="noopener noreferrer">IOLX</a>
-        is a suite of tools around InvertirOnline: a web app, a desktop
-        companion, and a Chrome extension. Public monorepo on
+        is a suite of three tools built around InvertirOnline: a desktop
+        companion called Tori, a Chrome extension called IOL Insights, and a
+        web app. The code is public on
         <a
           href="https://github.com/paiput/iol-public"
           target="_blank"
           rel="noopener noreferrer">GitHub</a>.
       </p>
-
-      <h3>IOLX Web App</h3>
       <p>
-        A unified view of Argentina, US, and crypto holdings, with ARS/USD
-        conversion using the MEP reference. Shared investment goals with
-        multiple contributors; for example, saving together for a trip. Tori’s
-        AI chat connects to IOL via MCP to check balances, goal progress, and
-        bond yields, and to prepare stock, cauciones, and fund orders with
-        explicit confirmation.
+        We showed up without a clear plan. We'd talked about a few ideas
+        beforehand, but we only knew two things for sure. We wanted to use the
+        camera to detect gestures for confirming transactions, and we wanted to
+        show context about a company right on IOL's purchase screen.
+      </p>
+      <p>
+        The first idea became Tori. The second turned into a Chrome extension,
+        since that context is more useful anywhere you read about a stock (a
+        news site, Reddit, etc.). The third idea, a web app with shared
+        investment goals, came up while we were building the other two, and
+        Gino took it on.
       </p>
 
       <h3>Tori Desktop Companion</h3>
       <p>
-        A purple bull desktop pet for macOS and Linux. It tracks favorites and
-        portfolio holdings, lets you create price, variation, and volume alerts
-        by text or voice, and prepares buy orders using hand gestures in front
-        of the webcam: pinch to adjust quantity, thumbs up to confirm the
-        amount on screen. Orders still require a click confirmation, and just
-        to be safe we kept them mocked: no real order is ever sent to IOL.
+        A purple bull desktop pet for macOS and Linux. It tracks your favorites
+        and portfolio holdings, lets you set price, variation, and volume alerts
+        by text or voice, and prepares buy orders with hand gestures in front of
+        the webcam. You pinch to adjust the quantity and give a thumbs up to
+        confirm the amount. Orders still need a final click, and to be safe we
+        kept them mocked, so no real order ever reaches IOL.
       </p>
       <figure class="project-entry__tori">
         <img
@@ -168,8 +165,9 @@ const photos: { src: ImageMetadata; alt: string }[] = [
           href="https://insights-extension.iolx.tech"
           target="_blank"
           rel="noopener noreferrer">Chrome extension</a>
-        that highlights stock and CEDEAR tickers inside any financial news website. Clicking a ticker shows the live
-        chart, AI-summarized news, and shows a link to buy the asset on IOL.
+        that highlights stock and CEDEAR tickers on any website. Clicking a
+        ticker opens its live chart, an AI summary of the latest news, and a
+        link to buy it on IOL.
       </p>
       <figure class="project-entry__figure">
         <video
@@ -186,21 +184,29 @@ const photos: { src: ImageMetadata; alt: string }[] = [
         ></video>
       </figure>
 
+      <h3>IOLX Web App</h3>
+      <p>
+        A unified view of Argentine, US, and crypto holdings, with ARS/USD
+        conversion at the MEP rate. It also supports shared investment goals
+        with multiple contributors, like saving up for a trip with friends.
+        Tori's AI chat connects to IOL through MCP to check balances, goal
+        progress, and bond yields, and it can prepare stock, <em>caución</em>,
+        and fund orders that you confirm explicitly.
+      </p>
+
       <h2>Photos</h2>
       <div class="project-entry__gallery">
-        {
-          photos.map(({ src, alt }) => (
-            <figure>
-              <Image
-                src={src}
-                alt={alt}
-                widths={[480, 800, 1200, 1600]}
-                sizes="(min-width: 672px) 41rem, calc(100vw - 3rem)"
-                class="w-full rounded-md"
-              />
-            </figure>
-          ))
-        }
+        {photos.map(({ src, alt }) => (
+          <figure>
+            <Image
+              src={src}
+              alt={alt}
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 672px) 41rem, calc(100vw - 3rem)"
+              class="w-full rounded-md"
+            />
+          </figure>
+        ))}
       </div>
     </div>
   </article>
