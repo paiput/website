@@ -9,6 +9,10 @@ import dsc01318 from '../assets/hackathons/hackaiol/dsc01318.jpg'
 import dsc00880 from '../assets/hackathons/hackaiol/dsc00880.jpg'
 import dsc01386 from '../assets/hackathons/hackaiol/dsc01386.jpg'
 import toriPixel from '../assets/hackathons/hackaiol/tori-pixel.png'
+import iolxHome from '../assets/hackathons/hackaiol/iolx-home.png'
+import iolxFolders from '../assets/hackathons/hackaiol/iolx-folders.png'
+import iolxFolder from '../assets/hackathons/hackaiol/iolx-folder.png'
+import iolxChat from '../assets/hackathons/hackaiol/iolx-chat.png'
 
 const photos: { src: ImageMetadata; alt: string }[] = [
   {
@@ -187,12 +191,52 @@ const photos: { src: ImageMetadata; alt: string }[] = [
       <h3>IOLX Web App</h3>
       <p>
         A unified view of Argentine, US, and crypto holdings, with ARS/USD
-        conversion at the MEP rate. It also supports shared investment goals
-        with multiple contributors, like saving up for a trip with friends.
-        Tori's AI chat connects to IOL through MCP to check balances, goal
-        progress, and bond yields, and it can prepare stock, <em>caución</em>,
-        and fund orders that you confirm explicitly.
+        conversion at the MEP rate. (example data)
       </p>
+      <figure class="project-entry__figure">
+        <Image
+          src={iolxHome}
+          alt="IOLX home: holdings in Argentina and the US, balances by currency, and shared folders with their savings goals"
+          widths={[640, 960, 1280, 1920]}
+          sizes="(min-width: 672px) 41rem, calc(100vw - 3rem)"
+          class="w-full rounded-md"
+        />
+      </figure>
+      <p>
+        It also supports shared investment goals with multiple contributors,
+        like saving up for a trip with friends.
+      </p>
+      <figure class="project-entry__figure">
+        <Image
+          src={iolxFolders}
+          alt="Folders view with four shared savings goals, each showing the shared total, your share, and progress toward the goal"
+          widths={[640, 960, 1280, 1920]}
+          sizes="(min-width: 672px) 41rem, calc(100vw - 3rem)"
+          class="w-full rounded-md"
+        />
+      </figure>
+      <figure class="project-entry__figure">
+        <Image
+          src={iolxFolder}
+          alt="Detail of the Japan 2027 trip folder: investments, each member’s share, and the capital evolution chart"
+          widths={[640, 960, 1280, 1920]}
+          sizes="(min-width: 672px) 41rem, calc(100vw - 3rem)"
+          class="w-full rounded-md"
+        />
+      </figure>
+      <p>
+        Tori's AI chat connects to IOL through MCP to check balances, goal
+        progress, and bond yields.
+      </p>
+      <figure class="project-entry__figure">
+        <Image
+          src={iolxChat}
+          alt="Tori chat answering questions about available balance, an emergency fund goal, and your share of a shared gift"
+          widths={[640, 960, 1280, 1920]}
+          sizes="(min-width: 672px) 41rem, calc(100vw - 3rem)"
+          class="w-full rounded-md"
+        />
+      </figure>
 
       <h2>Photos</h2>
       <div class="project-entry__gallery">
