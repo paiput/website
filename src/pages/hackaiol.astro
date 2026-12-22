@@ -12,6 +12,7 @@ import dsc00707 from '../assets/hackathons/hackaiol/dsc00707.jpg'
 import dsc00665 from '../assets/hackathons/hackaiol/dsc00665.jpg'
 import dsc01368 from '../assets/hackathons/hackaiol/dsc01368.jpg'
 import dsc01386 from '../assets/hackathons/hackaiol/dsc01386.jpg'
+import toriPixel from '../assets/hackathons/hackaiol/tori-pixel.png'
 
 const photos: { src: ImageMetadata; alt: string }[] = [
   {
@@ -104,6 +105,12 @@ const photos: { src: ImageMetadata; alt: string }[] = [
     </header>
 
     <div class="project-entry__content">
+      <p class="project-entry__intro">
+        We didn’t plan everything upfront; the ideas came one at a time. First
+        came the Chrome extension, then the investing app with shared goals,
+        and finally Tori. We built all of it in about 6 hours.
+      </p>
+
       <h2>Team</h2>
       <p>
         We competed as <strong>Gorlami</strong>. This was the only slide we
@@ -146,12 +153,42 @@ const photos: { src: ImageMetadata; alt: string }[] = [
         portfolio holdings, lets you create price, variation, and volume alerts
         by text or voice, and prepares buy orders using hand gestures in front
         of the webcam: pinch to adjust quantity, thumbs up to confirm the
-        amount on screen. Real orders always require a click confirmation.
+        amount on screen. Orders still require a click confirmation, and just
+        to be safe we kept them mocked: no real order is ever sent to IOL.
       </p>
+      <figure class="project-entry__tori">
+        <img
+          src={toriPixel.src}
+          width="108"
+          height="99"
+          alt="Tori, the purple bull desktop pet, in pixel art"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <figure class="project-entry__figure">
+        <video
+          src="/videos/hackaiol/tori.mp4"
+          poster="/videos/hackaiol/tori-poster.jpg"
+          width="1664"
+          height="1080"
+          controls
+          muted
+          playsinline
+          preload="metadata"
+          aria-label="Tori demo: watchlist, alerts, and a BTC buy order confirmed with hand gestures"
+          class="w-full rounded-md"
+        ></video>
+      </figure>
 
       <h3>IOL Insights</h3>
       <p>
-        A Chrome extension that highlights stock and CEDEAR tickers inside any financial news website. Clicking a ticker shows the live
+        A
+        <a
+          href="https://insights-extension.iolx.tech"
+          target="_blank"
+          rel="noopener noreferrer">Chrome extension</a>
+        that highlights stock and CEDEAR tickers inside any financial news website. Clicking a ticker shows the live
         chart, AI-summarized news, and shows a link to buy the asset on IOL.
       </p>
 
@@ -270,8 +307,27 @@ const photos: { src: ImageMetadata; alt: string }[] = [
     text-decoration: underline;
   }
 
+  .project-entry__content .project-entry__intro {
+    margin-top: 0;
+  }
+
+  .project-entry__content video {
+    height: auto;
+  }
+
   .project-entry__figure {
     margin-top: 1.25rem;
+  }
+
+  .project-entry__tori {
+    display: flex;
+    justify-content: center;
+    margin-block: 2.5rem;
+  }
+
+  .project-entry__tori :global(img) {
+    image-rendering: pixelated;
+    border-radius: 0;
   }
 
   .project-entry__gallery {
