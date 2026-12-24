@@ -7,8 +7,13 @@ const links = [
   { label: 'Projects', href: '/projects' },
   { label: 'Hackathons', href: '/hackathons' },
   { label: 'Now', href: '/now' },
-  { label: 'TT', href: '/table-tennis' },
-  { label: 'Vinyls', href: '/vinyls' },
+  { label: 'TT', href: '/table-tennis', desktopOnly: true },
+  { label: 'Vinyls', href: '/vinyls', desktopOnly: true },
+]
+
+const mobileLinks = [
+  { label: 'Home', href: '/' },
+  ...links.filter(({ desktopOnly }) => !desktopOnly),
 ]
 
 const projectPaths = (await getCollection('projects')).map(({ id }) => `/${id}`)
@@ -53,7 +58,7 @@ const isActive = (href: string) =>
   <nav aria-label="Main" class="px-4 py-4 text-base md:hidden">
     <ul class="flex justify-center gap-5">
       {
-        [{ label: 'Home', href: '/' }, ...links].map(({ label, href }) => (
+        mobileLinks.map(({ label, href }) => (
           <li>
             <a
               href={href}
